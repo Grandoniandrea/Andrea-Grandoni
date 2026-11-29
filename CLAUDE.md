@@ -45,7 +45,7 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
 - Non installare router/proxy tipo OmniRoute o strumenti visti su TikTok senza
   averne prima controllato il codice e spiegato i rischi.
 
-## Stato attuale (aggiornato 29/11/2026)
+## Stato attuale (aggiornato 29/11/2026, sera)
 - Ultimi lavori fatti: Giro Chiamate (scheda Consegna/Ritiro, tasto Aggiungi,
   fermate numerate) e Centrale Giri.
 - Installate le skill Modern Web Guidance e creato questo diario: entrambi
@@ -132,9 +132,15 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   sono. Colori e font invariati. Cache `haccp-nuova-v4`.
 
 ## Prossimi passi
-(Punto salvato il 29/11/2026 a fine sessione: tutto su `main`.)
-- Andrea prova ToucHACCP nuova (v2 interattiva) sul telefono e dice cosa
-  cambiare. Per modificarla chiedere la password ad Andrea (vedi sopra).
+(Punto salvato il 29/11/2026 in tarda serata: tutto su `main`. Ultimi
+lavori: collegamento ScanPocket → ToucHACCP, guide Impeccable, revisione
+e correzioni grafiche di ToucHACCP nuova.)
+- Andrea prova ToucHACCP nuova sul telefono (Home più corta, tasti più
+  grandi, ScanPocket nelle bolle) e dice cosa cambiare. Per modificarla
+  chiedere la password ad Andrea (vedi sopra).
+- Rimasto aperto dalla revisione: la scritta "AUTOCONTROLLO · REG. CE
+  852/2004" in Home va a capo su due righe (testo scelto da Andrea: toccarlo
+  solo se lo chiede).
 - Proposto ad Andrea di cambiare la password dell'app (è stata scritta in
   chat): se accetta, ricifrare sia `haccp-dido/` sia `haccp-nuova/` con la
   nuova password e avvisarlo di comunicarla al personale.
