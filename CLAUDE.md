@@ -39,10 +39,8 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
 ## Stato attuale (aggiornato 29/11/2026)
 - Ultimi lavori fatti: Giro Chiamate (scheda Consegna/Ritiro, tasto Aggiungi,
   fermate numerate) e Centrale Giri.
-- Installate le skill Modern Web Guidance (ramo `claude/stoic-fermat-cankdb`,
-  da unire a `main` perché valgano in tutte le sessioni).
-- Creato questo diario.
+- Installate le skill Modern Web Guidance e creato questo diario: entrambi
+  già uniti in `main`.
 
 ## Prossimi passi
-- Unire il ramo `claude/stoic-fermat-cankdb` in `main` (se Andrea è d'accordo).
-- Nessun altro lavoro in sospeso: chiedere ad Andrea su cosa continuare.
+- Nessun lavoro in sospeso: chiedere ad Andrea su cosa continuare.
