@@ -70,6 +70,11 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   Testata in Chromium (iPhone simulato): angoli trovati a <20 px, PDF valido
   a 2 pagine, documenti presenti dopo ricarica, nessun errore.
   **Non ancora provata da Andrea su un iPhone vero.**
+- ScanPocket: home trasformata in **dashboard** (richiesta di Andrea):
+  pulsante Scansiona + scorciatoie Bolla / Fattura / Galleria (mettono già
+  l'etichetta), riquadri Documenti / Pagine / Questo mese / Spazio usato,
+  ricerca per nome, filtri con conteggi, elenco diviso Oggi / Ultimi 7
+  giorni / Prima. Cache service worker alzata a `scanpocket-v2`.
 
 ## Prossimi passi
 - Andrea prova ScanPocket sul telefono con bolle vere e riferisce.

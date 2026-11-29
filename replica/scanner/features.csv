@@ -12,7 +12,7 @@ Esporta PDF,esporta,must,yes,yes,
 Esporta JPG,esporta,could,yes,no,
 Condividi con foglio nativo (WhatsApp email Archivio),esporta,must,yes,yes,
 Importa foto dalla galleria,fotocamera,should,yes,yes,
-Elenco documenti salvati con ricerca,home,should,yes,partial,elenco si - ricerca no
+Elenco documenti salvati con ricerca,home,should,yes,yes,dashboard con filtri e ricerca
 Funziona offline e installabile nella Home,app,must,yes,yes,PWA come ToucHACCP
 Nessuna filigrana sui PDF,differenza,must,no,yes,lamentela principale (Capterra)
 Nessuna pubblicita,differenza,must,no,yes,lamentela (Software Advice)

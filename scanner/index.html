@@ -32,7 +32,32 @@ header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.01em;flex:1}
 header h1 b{color:#ff9b78}
 .back{background:none;border:0;color:#fff;font-size:17px;padding:6px 4px;min-height:44px}
 main{flex:1;padding:16px;max-width:640px;width:100%;margin:0 auto}
-.privacy{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:14px;color:var(--muted);margin-bottom:16px}
+.privacy{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:14px;color:var(--muted);margin:24px 0 12px}
+/* dashboard */
+.hero{background:var(--ink);color:#fff;padding:18px 16px 22px;border-radius:0 0 26px 26px}
+.hero>*{max-width:608px;margin-left:auto;margin-right:auto}
+.hero-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.hero-top h1{margin:0;font-size:22px;font-weight:700}
+.hero-top h1 b{color:#ff9b78}
+#today{font-size:14px;color:#b9c0cc;text-transform:capitalize}
+.hello{margin:14px 0 12px;font-size:22px;font-weight:600;line-height:1.25}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.qbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-weight:600;font-size:15px}
+.qbtn svg{color:#ff9b78}
+.qbtn:active{background:rgba(255,255,255,.14)}
+.qbtn:focus-visible{outline:3px solid #ff9b78;outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:4px 0 16px}
+@media (min-width:520px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column}
+.stat .v{font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--muted)}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 12px;color:var(--muted);margin-bottom:10px}
+.search input{flex:1;border:0;background:none;font:inherit;color:var(--ink);min-height:48px;outline:none;min-width:0}
+.search:focus-within{outline:3px solid #ff9b78;outline-offset:1px}
+.cnt{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:12px;line-height:20px}
+.chip[aria-pressed="true"] .cnt{background:rgba(255,255,255,.18);color:#fff}
+.group{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 8px;font-weight:600}
+#docList .docs+.group{margin-top:20px}
 .privacy svg{flex:none;margin-top:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:600}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -82,19 +107,39 @@ input.name{width:100%;min-height:48px;border:1px solid var(--line);border-radius
 
 <!-- HOME -->
 <section class="view on" id="vHome" aria-labelledby="tHome">
-  <header><h1 id="tHome">Scan<b>Pocket</b></h1></header>
-  <main>
-    <div class="privacy">
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1f7a4d" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>
-      <span>I documenti restano <strong>solo su questo telefono</strong>: niente account, niente server, niente pubblicità, niente filigrana.</span>
-    </div>
+  <div class="hero">
+    <div class="hero-top"><h1 id="tHome">Scan<b>Pocket</b></h1><span id="today"></span></div>
+    <p class="hello">Cosa scansioniamo oggi?</p>
     <button class="btn primary big" id="btnScan">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 4.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
       Scansiona
     </button>
-    <button class="link" id="btnGallery">oppure scegli una foto dalla galleria</button>
-    <h2>I tuoi documenti</h2>
-    <div class="docs" id="docList"></div>
+    <div class="quick">
+      <button class="qbtn" data-quick="Bolla"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h11v9H3V6Zm12 3h3.5L21 12v3h-6V9ZM6.5 19a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm11 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/></svg>Bolla</button>
+      <button class="qbtn" data-quick="Fattura"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v15l-2.5-1.5L15 22l-2.5-1.5L10 22l-2.5-1.5L5 22V3a1 1 0 0 1 1-1Zm8 1.5V8h4.5L14 3.5ZM8 11v2h8v-2H8Zm0 4v2h6v-2H8Z"/></svg>Fattura</button>
+      <button class="qbtn" id="btnGallery"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 13h14l-4.5-6-3.5 4.5-2.5-3L5 17Zm3.5-7a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>Galleria</button>
+    </div>
+  </div>
+  <main>
+    <div class="stats" aria-label="Riepilogo">
+      <div class="stat"><span class="v" id="stDocs">0</span><span class="l">Documenti</span></div>
+      <div class="stat"><span class="v" id="stPages">0</span><span class="l">Pagine</span></div>
+      <div class="stat"><span class="v" id="stMonth">0</span><span class="l" id="stMonthL">Questo mese</span></div>
+      <div class="stat"><span class="v" id="stSize">0</span><span class="l">Spazio usato</span></div>
+    </div>
+    <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
+      <input type="search" id="q" placeholder="Cerca un documento" aria-label="Cerca un documento" autocomplete="off"></div>
+    <div class="chips" role="group" aria-label="Mostra" id="filterChips">
+      <button class="chip" data-show="" aria-pressed="true">Tutti <span class="cnt" id="cAll">0</span></button>
+      <button class="chip" data-show="Bolla" aria-pressed="false">Bolle <span class="cnt" id="cBolla">0</span></button>
+      <button class="chip" data-show="Fattura" aria-pressed="false">Fatture <span class="cnt" id="cFattura">0</span></button>
+      <button class="chip" data-show="Documento" aria-pressed="false">Altro <span class="cnt" id="cDocumento">0</span></button>
+    </div>
+    <div id="docList"></div>
+    <div class="privacy">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1f7a4d" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>
+      <span>I documenti restano <strong>solo su questo telefono</strong>: niente account, niente server, niente pubblicità, niente filigrana.</span>
+    </div>
     <p class="hint" id="installHint" hidden>Consiglio: aggiungi ScanPocket alla schermata Home (Condividi → Aggiungi alla schermata Home), così i documenti restano salvati.</p>
   </main>
 </section>
@@ -191,23 +236,46 @@ const busy=on=>$("#busy").classList.toggle("on",on);
 const frame=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
 
-/* ---------- Home ---------- */
-let urls=[];
+/* ---------- Home: dashboard ---------- */
+let urls=[],showLabel="",newLabel="Bolla";
+const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const fmtSize=b=>!b?"0 KB":b<1e6?Math.max(1,Math.round(b/1e3))+" KB":(b/1e6).toFixed(b<1e7?1:0).replace(".",",")+" MB";
 async function renderHome(){
   docs=(await DB.all()).sort((a,b)=>b.updated-a.updated);
-  urls.forEach(URL.revokeObjectURL);urls=[];
-  const list=$("#docList");list.textContent="";
-  if(!docs.length){list.innerHTML='<p class="empty">Nessun documento. Premi <strong>Scansiona</strong> per iniziare.</p>';return}
-  for(const d of docs){const b=document.createElement("button");b.className="doc";
-    const img=document.createElement("img");img.alt="";const u=URL.createObjectURL(d.pages[0].blob);urls.push(u);img.src=u;
-    const tx=document.createElement("div");
-    tx.innerHTML=`<div class="t"></div><div class="s"><span class="tag"></span></div>`;
-    tx.querySelector(".t").textContent=d.name;tx.querySelector(".tag").textContent=d.label==="Documento"?"Altro":d.label;
-    tx.querySelector(".s").append(`${d.pages.length} ${d.pages.length===1?"pagina":"pagine"}`);
-    b.append(img,tx);b.onclick=()=>openDoc(d);list.append(b)}
+  const now=new Date(),m0=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+  $("#today").textContent=now.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
+  $("#stDocs").textContent=docs.length;
+  $("#stPages").textContent=docs.reduce((s,d)=>s+d.pages.length,0);
+  $("#stMonth").textContent=docs.filter(d=>d.created>=m0).length;$("#stMonthL").textContent="A "+MESI[now.getMonth()];
+  $("#stSize").textContent=fmtSize(docs.reduce((s,d)=>s+d.pages.reduce((t,p)=>t+p.blob.size,0),0));
+  $("#cAll").textContent=docs.length;["Bolla","Fattura","Documento"].forEach(l=>$("#c"+l).textContent=docs.filter(d=>d.label===l).length);
+  renderList();
 }
-$("#btnScan").onclick=()=>{cur=null;afterPage="doc";$("#inCam").click()};
-$("#btnGallery").onclick=()=>{cur=null;afterPage="doc";$("#inGal").click()};
+function renderList(){
+  urls.forEach(URL.revokeObjectURL);urls=[];
+  const q=$("#q").value.trim().toLowerCase(),list=$("#docList");list.textContent="";
+  const shown=docs.filter(d=>(!showLabel||d.label===showLabel)&&(!q||d.name.toLowerCase().includes(q)));
+  if(!docs.length){list.innerHTML='<p class="empty">Nessun documento ancora.<br>Premi <strong>Scansiona</strong>, <strong>Bolla</strong> o <strong>Fattura</strong> per iniziare.</p>';return}
+  if(!shown.length){list.innerHTML='<p class="empty">Nessun documento trovato.</p>';return}
+  const t0=new Date();t0.setHours(0,0,0,0);const today=t0.getTime(),week=today-6*864e5;
+  const groups=[["Oggi",d=>d.updated>=today],["Ultimi 7 giorni",d=>d.updated<today&&d.updated>=week],["Prima",d=>d.updated<week]];
+  for(const[title,fn]of groups){const g=shown.filter(fn);if(!g.length)continue;
+    const h=document.createElement("div");h.className="group";h.textContent=title;
+    const box=document.createElement("div");box.className="docs";
+    for(const d of g){const b=document.createElement("button");b.className="doc";
+      const img=document.createElement("img");img.alt="";const u=URL.createObjectURL(d.pages[0].blob);urls.push(u);img.src=u;
+      const tx=document.createElement("div");
+      tx.innerHTML=`<div class="t"></div><div class="s"><span class="tag"></span></div>`;
+      tx.querySelector(".t").textContent=d.name;tx.querySelector(".tag").textContent=d.label==="Documento"?"Altro":d.label;
+      tx.querySelector(".s").append(`${d.pages.length} ${d.pages.length===1?"pagina":"pagine"}`);
+      b.append(img,tx);b.onclick=()=>openDoc(d);box.append(b)}
+    list.append(h,box)}
+}
+$("#q").oninput=renderList;
+$$("[data-show]").forEach(b=>b.onclick=()=>{showLabel=b.dataset.show;$$("[data-show]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderList()});
+$("#btnScan").onclick=()=>{cur=null;newLabel="Bolla";afterPage="doc";$("#inCam").click()};
+$$("[data-quick]").forEach(b=>b.onclick=()=>{cur=null;newLabel=b.dataset.quick;afterPage="doc";$("#inCam").click()});
+$("#btnGallery").onclick=()=>{cur=null;newLabel="Bolla";afterPage="doc";$("#inGal").click()};
 ["#inCam","#inGal"].forEach(s=>$(s).onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f)await startPage(f)});
 
 /* ---------- Caricamento foto ---------- */
@@ -360,7 +428,7 @@ $("#btnRotate").onclick=async()=>{rot=(rot+90)%360;busy(true);await frame();awai
 /* ---------- Salvataggio pagina ---------- */
 async function savePage(){
   const blob=await new Promise(r=>finalCanvas.toBlob(r,"image/jpeg",.85));
-  if(!cur){const now=Date.now();cur={id:uid(),label:"Bolla",created:now,updated:now,pages:[],custom:false};cur.name=autoName(cur)}
+  if(!cur){const now=Date.now();cur={id:uid(),label:newLabel,created:now,updated:now,pages:[],custom:false};cur.name=autoName(cur)}
   cur.pages.push({id:uid(),blob,w:finalCanvas.width,h:finalCanvas.height});cur.updated=Date.now();
   await DB.put(cur);navigator.storage?.persist?.();
 }
