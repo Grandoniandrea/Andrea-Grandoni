@@ -1,0 +1,12 @@
+import fs from 'fs';
+const [,, gate, plain, pw, out] = process.argv;
+const t = fs.readFileSync(plain, 'utf8'), g = fs.readFileSync(gate, 'utf8');
+const s = crypto.subtle, E = new TextEncoder(), b64 = a => Buffer.from(a).toString('base64');
+const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+const k0 = await s.importKey('raw', E.encode(pw), 'PBKDF2', false, ['deriveKey']);
+const k = await s.deriveKey({ name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' }, k0, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+const c = new Uint8Array(await s.encrypt({ name: 'AES-GCM', iv }, k, E.encode(t)));
+const re = /var D=\{s:"[^"]+",v:"[^"]+",c:"[^"]+"\}/;
+if (!re.test(g)) throw new Error('blocco cifrato non trovato');
+fs.writeFileSync(out, g.replace(re, `var D={s:"${b64(salt)}",v:"${b64(iv)}",c:"${b64(c)}"}`));
+console.log('cifrato', c.length);

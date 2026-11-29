@@ -76,7 +76,25 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   ricerca per nome, filtri con conteggi, elenco diviso Oggi / Ultimi 7
   giorni / Prima. Cache service worker alzata a `scanpocket-v2`.
 
+- **ToucHACCP nuova versione** in `haccp-nuova/` (richiesta di Andrea: la
+  vecchia `haccp-dido/` resta com'è). Indirizzo:
+  https://grandoniandrea.github.io/Andrea-Grandoni/haccp-nuova/
+  Stessa app, stessa password, **stessi dati** (localStorage
+  `haccp-local-v1` dello stesso sito): cambia solo la Home, ora dashboard a
+  riquadri (hero con giro rapido, anelli letture/pulizie, frigoriferi con
+  temperatura e mini-grafico, settimana con pallini, scadenze, numeri NC /
+  fatture / ordini / scadenze, avvisi, tutte le schede compatte, link alla
+  versione classica). Link "installa sensore" punta a `../haccp-dido/installa/`.
+  **L'app è cifrata (AES-GCM + PBKDF2)**: per modificarla serve la password,
+  che va chiesta ad Andrea e **non va mai scritta nel repository**.
+  Strumenti: `node strumenti/haccp-decifra.mjs <index.html> <password> <out>`
+  e `node strumenti/haccp-cifra.mjs <pagina-accesso> <app-in-chiaro> <password> <out>`.
+  Le copie in chiaro vanno tenute solo nello scratchpad e cancellate dopo.
+  Testata: accesso con password giusta/sbagliata, dashboard, vecchia versione
+  ancora funzionante con gli stessi dati.
+
 ## Prossimi passi
+- Andrea prova ToucHACCP nuova sul telefono e dice cosa cambiare.
 - Andrea prova ScanPocket sul telefono con bolle vere e riferisce.
 - Possibili aggiunte: ricerca nei documenti, collegamento con ToucHACCP,
   lettura testo (OCR) con Tesseract.js, link dalla pagina principale.

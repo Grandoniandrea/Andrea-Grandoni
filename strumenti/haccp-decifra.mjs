@@ -1,0 +1,10 @@
+import fs from 'fs';
+const [,, file, pw, out] = process.argv;
+const html = fs.readFileSync(file, 'utf8');
+const m = html.match(/var D=\{s:"([^"]+)",v:"([^"]+)",c:"([^"]+)"\}/);
+const u8 = b => Uint8Array.from(Buffer.from(b, 'base64'));
+const s = crypto.subtle, E = new TextEncoder();
+const k0 = await s.importKey('raw', E.encode(pw), 'PBKDF2', false, ['deriveKey']);
+const k = await s.deriveKey({ name: 'PBKDF2', salt: u8(m[1]), iterations: 250000, hash: 'SHA-256' }, k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+const t = new TextDecoder().decode(await s.decrypt({ name: 'AES-GCM', iv: u8(m[2]) }, k, u8(m[3])));
+fs.writeFileSync(out, t); console.log('ok', t.length, 'caratteri');
