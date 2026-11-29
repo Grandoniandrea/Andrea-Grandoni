@@ -42,5 +42,17 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
 - Installate le skill Modern Web Guidance e creato questo diario: entrambi
   già uniti in `main`.
 
+- **Progetto nuovo: scanner documenti** (versione propria ispirata a
+  CamScanner, metodo Replica Skill: github.com/Jakeschincariol/replica-skill,
+  non installata, si seguono i suoi passi). Fatti: recon + analisi recensioni.
+  File in `replica/scanner/`: `recon.md` (mappa), `features.csv` (funzioni),
+  `fixes.md` (cosa migliorare e posizionamento).
+  Scelte fatte con Andrea: app web installabile come ToucHACCP; solo il cuore
+  (foto → bordi → filtro B/N → più pagine → PDF → condividi); niente account,
+  cloud, abbonamenti, OCR per ora; niente filigrana/pubblicità, documenti solo
+  sul telefono.
+
 ## Prossimi passi
-- Nessun lavoro in sospeso: chiedere ad Andrea su cosa continuare.
+- Scanner: passi Replica "brand" (nome e aspetto propri, mai "CamScanner"),
+  poi "build" in una cartella nuova (es. `scanner/`), poi "test" sul telefono.
+- Parte difficile da affrontare per prima: rilevamento bordi + raddrizzamento.
