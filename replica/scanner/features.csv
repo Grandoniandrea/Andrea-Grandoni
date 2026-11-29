@@ -1,25 +1,25 @@
 feature,area,priority,original,clone,notes
-Scatto foto con fotocamera posteriore,fotocamera,must,yes,no,
-Rilevamento automatico dei bordi del foglio,ritaglio,must,yes,no,parte difficile
-Regolazione manuale dei 4 angoli,ritaglio,must,yes,no,
-Raddrizzamento prospettico,ritaglio,must,yes,no,
-Filtro documento bianco e nero nitido,filtri,must,yes,no,
-Filtri originale / migliorato / grigi,filtri,should,yes,no,
-Rotazione pagina,ritaglio,must,yes,no,
-Documento con piu pagine,documento,must,yes,no,
-Riordinare ed eliminare pagine,documento,should,yes,no,
-Esporta PDF,esporta,must,yes,no,
+Scatto foto con fotocamera posteriore,fotocamera,must,yes,yes,
+Rilevamento automatico dei bordi del foglio,ritaglio,must,yes,yes,parte difficile
+Regolazione manuale dei 4 angoli,ritaglio,must,yes,yes,
+Raddrizzamento prospettico,ritaglio,must,yes,yes,
+Filtro documento bianco e nero nitido,filtri,must,yes,yes,
+Filtri originale / migliorato / grigi,filtri,should,yes,yes,
+Rotazione pagina,ritaglio,must,yes,yes,
+Documento con piu pagine,documento,must,yes,yes,
+Riordinare ed eliminare pagine,documento,should,yes,yes,
+Esporta PDF,esporta,must,yes,yes,
 Esporta JPG,esporta,could,yes,no,
-Condividi con foglio nativo (WhatsApp email Archivio),esporta,must,yes,no,
-Importa foto dalla galleria,fotocamera,should,yes,no,
-Elenco documenti salvati con ricerca,home,should,yes,no,
-Funziona offline e installabile nella Home,app,must,yes,no,PWA come ToucHACCP
-Nessuna filigrana sui PDF,differenza,must,no,no,lamentela principale (Capterra)
-Nessuna pubblicita,differenza,must,no,no,lamentela (Software Advice)
-Nessun abbonamento o prova a pagamento,differenza,must,no,no,lamentela addebiti (JustUseApp)
-Documenti solo sul telefono nessun server,differenza,must,no,no,preoccupazione privacy
-Nessuna registrazione obbligatoria,differenza,must,no,no,
-Etichetta documento (bolla fattura altro),differenza,should,no,no,per il lavoro di Andrea
+Condividi con foglio nativo (WhatsApp email Archivio),esporta,must,yes,yes,
+Importa foto dalla galleria,fotocamera,should,yes,yes,
+Elenco documenti salvati con ricerca,home,should,yes,partial,elenco si, ricerca no
+Funziona offline e installabile nella Home,app,must,yes,yes,PWA come ToucHACCP
+Nessuna filigrana sui PDF,differenza,must,no,yes,lamentela principale (Capterra)
+Nessuna pubblicita,differenza,must,no,yes,lamentela (Software Advice)
+Nessun abbonamento o prova a pagamento,differenza,must,no,yes,lamentela addebiti (JustUseApp)
+Documenti solo sul telefono nessun server,differenza,must,no,yes,preoccupazione privacy
+Nessuna registrazione obbligatoria,differenza,must,no,yes,
+Etichetta documento (bolla fattura altro),differenza,should,no,yes,per il lavoro di Andrea
 Collegamento con ToucHACCP,differenza,could,no,no,allegare bolle alle registrazioni
 OCR testo,ocr,could,yes,no,rimandato; possibile con Tesseract.js
 Cloud e sincronizzazione,cloud,could,yes,skip,fuori scopo: i documenti restano sul telefono

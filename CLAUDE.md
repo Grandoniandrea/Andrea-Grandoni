@@ -32,6 +32,10 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
 ## Regole di lavoro
 - Lavorare sul ramo indicato dalla sessione, fare commit spesso con messaggi in
   italiano chiari, e push. Niente pull request se Andrea non la chiede.
+- **Autorizzazione permanente di Andrea (29/11/2026):** a ogni salvataggio
+  ("salva il punto" o fine lavoro) unire sempre il ramo di lavoro anche in
+  `main` e fare push, così la sessione successiva trova tutto. Se l'unione
+  dà conflitti, fermarsi e chiedere.
 - Non cambiare colori, font o testi già scelti se non è richiesto.
 - Non installare router/proxy tipo OmniRoute o strumenti visti su TikTok senza
   averne prima controllato il codice e spiegato i rischi.
@@ -52,7 +56,22 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   cloud, abbonamenti, OCR per ora; niente filigrana/pubblicità, documenti solo
   sul telefono.
 
+- **ScanPocket costruita** in `scanner/` (nome scelto da Claude, Andrea può
+  cambiarlo; colori propri: blu notte #1d2433 + arancio #d9481f).
+  Indirizzo: https://grandoniandrea.github.io/Andrea-Grandoni/scanner/
+  Un solo `index.html` senza librerie esterne: foto (input fotocamera),
+  bordi automatici (soglia Otsu + componente più grande) e 4 angoli
+  trascinabili con lente, raddrizzamento prospettico, filtri Migliorato
+  (toglie ombre) / B/N (soglia adattiva) / Grigi / Originale, rotazione,
+  più pagine, riordino, etichetta Bolla/Fattura/Altro con nome automatico,
+  PDF creato sul telefono, condivisione nativa. Salvataggio in IndexedDB.
+  PWA: `manifest.json`, `sw.js` (cache `scanpocket-vN`: alzare N a ogni
+  modifica), icone.
+  Testata in Chromium (iPhone simulato): angoli trovati a <20 px, PDF valido
+  a 2 pagine, documenti presenti dopo ricarica, nessun errore.
+  **Non ancora provata da Andrea su un iPhone vero.**
+
 ## Prossimi passi
-- Scanner: passi Replica "brand" (nome e aspetto propri, mai "CamScanner"),
-  poi "build" in una cartella nuova (es. `scanner/`), poi "test" sul telefono.
-- Parte difficile da affrontare per prima: rilevamento bordi + raddrizzamento.
+- Andrea prova ScanPocket sul telefono con bolle vere e riferisce.
+- Possibili aggiunte: ricerca nei documenti, collegamento con ToucHACCP,
+  lettura testo (OCR) con Tesseract.js, link dalla pagina principale.
