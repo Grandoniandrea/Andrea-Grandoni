@@ -120,6 +120,17 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   Testato in Chromium (iPhone): scansione, allegato, ricarica, aggiunta
   pagine, eliminazione (foto cancellate), accesso con password.
 
+- **Revisione grafica con Impeccable** di ToucHACCP nuova (29/11/2026, voto
+  29/40) e correzioni approvate da Andrea: tocchi da almeno 44 px
+  (pulizie, selettori, frecce, pulsanti piccoli), scritte minime 13 px,
+  Home da ~3640 a ~2430 px (riquadri numerici a zero nascosti, 23 schede
+  dentro "Tutte le sezioni" con conteggio avvisi, pillole "urgenti / da
+  guardare" che portano all'elenco), "In regola di fila" conta solo giorni
+  senza fuori limite senza azione e va "in pausa" se ci sono urgenti, Bolle
+  con spiegazioni in "Come funziona e quanto conservare", Alimenti con
+  "Consumato" + menu "Altro…", avviso backup che dice che le foto non ci
+  sono. Colori e font invariati. Cache `haccp-nuova-v4`.
+
 ## Prossimi passi
 (Punto salvato il 29/11/2026 a fine sessione: tutto su `main`.)
 - Andrea prova ToucHACCP nuova (v2 interattiva) sul telefono e dice cosa
@@ -130,8 +141,7 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
 - Andrea prova ScanPocket sul telefono con bolle vere e riferisce.
 - Andrea prova sul telefono il tasto "Scansiona con ScanPocket" dentro
   ToucHACCP nuova (Bolle e fatture).
-- Proposto: revisione grafica di ToucHACCP nuova con Impeccable (solo
-  proposte, Andrea decide cosa cambiare).
+- Andrea prova sul telefono la Home più corta e i tasti più grandi.
 - Controllato anche God's Eye View (bilawalsidhu/gods-eye-view): sicuro ma
   non serve, non installato.
 - ScanPocket, possibili aggiunte: lettura testo (OCR) con Tesseract.js,
