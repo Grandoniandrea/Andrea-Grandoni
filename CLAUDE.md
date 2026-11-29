@@ -93,8 +93,18 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   Testata: accesso con password giusta/sbagliata, dashboard, vecchia versione
   ancora funzionante con gli stessi dati.
 
+- ToucHACCP nuova, **dashboard v2 interattiva** (Andrea voleva qualcosa
+  di più simile al video "Dashboard V22"): calendario con frecce ‹ › e
+  tocco sul giorno → dettaglio letture per frigo; statistiche a barre
+  Settimana/Mese con tocco sulla barra; frigoriferi a schede scorrevoli con
+  grafico 24 ore / 7 giorni; "In regola di fila" (giorni consecutivi con
+  tutte le letture); "La squadra" con iniziali del personale; avvisi
+  Urgenti/Tutti; riquadri che si sollevano al tocco. Stato delle
+  interazioni nella variabile `HS`, clic gestiti con `data-hs="tipo:valore"`.
+  Cache service worker `haccp-nuova-v2`.
+
 ## Prossimi passi
-- Andrea prova ToucHACCP nuova sul telefono e dice cosa cambiare.
+- Andrea prova ToucHACCP nuova (v2 interattiva) sul telefono e dice cosa cambiare.
 - Andrea prova ScanPocket sul telefono con bolle vere e riferisce.
 - Possibili aggiunte: ricerca nei documenti, collegamento con ToucHACCP,
   lettura testo (OCR) con Tesseract.js, link dalla pagina principale.
