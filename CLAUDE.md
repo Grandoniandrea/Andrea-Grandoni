@@ -28,6 +28,11 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
 ## Strumenti installati
 - `.claude/skills/modern-web-guidance` e `.claude/skills/chrome-extensions`
   (da GoogleChrome/modern-web-guidance): usarle per lavori su HTML/CSS/JS.
+- `.claude/skills/impeccable` (da pbakaus/impeccable, visto su TikTok e
+  controllato il 29/11/2026): **solo le guide scritte** di design. Il
+  programma `scripts/impeccable` (si scarica da solo) e gli hook automatici
+  NON sono installati di proposito. Usarla per revisioni di grafica, ma
+  proporre i cambi ad Andrea prima di toccare colori/font.
 
 ## Regole di lavoro
 - Lavorare sul ramo indicato dalla sessione, fare commit spesso con messaggi in
@@ -125,6 +130,10 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
 - Andrea prova ScanPocket sul telefono con bolle vere e riferisce.
 - Andrea prova sul telefono il tasto "Scansiona con ScanPocket" dentro
   ToucHACCP nuova (Bolle e fatture).
+- Proposto: revisione grafica di ToucHACCP nuova con Impeccable (solo
+  proposte, Andrea decide cosa cambiare).
+- Controllato anche God's Eye View (bilawalsidhu/gods-eye-view): sicuro ma
+  non serve, non installato.
 - ScanPocket, possibili aggiunte: lettura testo (OCR) con Tesseract.js,
   link dalla pagina principale. Il filtro "Migliorato" su una foto finta
   ha dato un colore giallastro: verificare con foto vere.
