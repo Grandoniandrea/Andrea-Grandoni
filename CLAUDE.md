@@ -131,6 +131,17 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   "Consumato" + menu "Altro…", avviso backup che dice che le foto non ci
   sono. Colori e font invariati. Cache `haccp-nuova-v4`.
 
+- **Home a semaforo** (scelta da Andrea tra 3 bozze, versione "C"; bozze
+  nel canvas privato https://claude.ai/artifact/WnTNYZgxuKZzfQ4KxF6E6N):
+  riquadro grande rosso/arancio/verde "Non in regola / Quasi in regola / In
+  regola" con gli urgenti (tocco → sezione giusta, campo `g` negli avvisi) e
+  "Vedi tutte e N"; quattro righe con pallino: Temperature, Pulizie,
+  Scadenze, Documenti e controlli; tasto "Fai il giro rapido"; frigoriferi,
+  calendario, statistiche, serie e squadra spostati in "Frigoriferi,
+  calendario e statistiche" (da aprire); poi "Tutte le sezioni". In Home la
+  scritta in alto ora è la data di oggi (le altre schede tengono il loro
+  titolo). Funziona anche in tema scuro. Cache `haccp-nuova-v5`.
+
 ## Prossimi passi
 (Punto salvato il 29/11/2026 in tarda serata: tutto su `main`. Ultimi
 lavori: collegamento ScanPocket → ToucHACCP, guide Impeccable, revisione
@@ -138,9 +149,7 @@ e correzioni grafiche di ToucHACCP nuova.)
 - Andrea prova ToucHACCP nuova sul telefono (Home più corta, tasti più
   grandi, ScanPocket nelle bolle) e dice cosa cambiare. Per modificarla
   chiedere la password ad Andrea (vedi sopra).
-- Rimasto aperto dalla revisione: la scritta "AUTOCONTROLLO · REG. CE
-  852/2004" in Home va a capo su due righe (testo scelto da Andrea: toccarlo
-  solo se lo chiede).
+- Andrea prova la Home a semaforo sul telefono.
 - Proposto ad Andrea di cambiare la password dell'app (è stata scritta in
   chat): se accetta, ricifrare sia `haccp-dido/` sia `haccp-nuova/` con la
   nuova password e avvisarlo di comunicarla al personale.
