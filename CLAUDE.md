@@ -104,7 +104,12 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   Cache service worker `haccp-nuova-v2`.
 
 ## Prossimi passi
-- Andrea prova ToucHACCP nuova (v2 interattiva) sul telefono e dice cosa cambiare.
+(Punto salvato il 29/11/2026 a fine sessione: tutto su `main`.)
+- Andrea prova ToucHACCP nuova (v2 interattiva) sul telefono e dice cosa
+  cambiare. Per modificarla chiedere la password ad Andrea (vedi sopra).
+- Proposto ad Andrea di cambiare la password dell'app (è stata scritta in
+  chat): se accetta, ricifrare sia `haccp-dido/` sia `haccp-nuova/` con la
+  nuova password e avvisarlo di comunicarla al personale.
 - Andrea prova ScanPocket sul telefono con bolle vere e riferisce.
-- Possibili aggiunte: ricerca nei documenti, collegamento con ToucHACCP,
-  lettura testo (OCR) con Tesseract.js, link dalla pagina principale.
+- ScanPocket, possibili aggiunte: collegamento con ToucHACCP (allegare le
+  bolle), lettura testo (OCR) con Tesseract.js, link dalla pagina principale.
