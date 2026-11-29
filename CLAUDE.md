@@ -103,6 +103,18 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   interazioni nella variabile `HS`, clic gestiti con `data-hs="tipo:valore"`.
   Cache service worker `haccp-nuova-v2`.
 
+- **Collegamento ScanPocket → ToucHACCP nuova** (29/11/2026): in Bolle e fatture → "Nuovo documento" c'è il tasto
+  "Scansiona con ScanPocket" (apre `../scanner/?haccp=1&tipo=Bolla` in un
+  riquadro a tutto schermo; in quella modalità ScanPocket mostra "Chiudi" e
+  "Allega a ToucHACCP", che manda le pagine con `postMessage`). Nel dettaglio
+  di un documento: "Aggiungi pagine con ScanPocket" e foto ingrandibili con
+  Condividi. Le foto ora vengono **salvate sul telefono** (IndexedDB
+  `haccp-foto`, id `loc_...`); prima, fuori da Claude, si perdevano. Il
+  backup JSON non contiene le foto. La vecchia `haccp-dido/` non mostra
+  queste foto (non è stata toccata). Cache: `haccp-nuova-v3`, `scanpocket-v3`.
+  Testato in Chromium (iPhone): scansione, allegato, ricarica, aggiunta
+  pagine, eliminazione (foto cancellate), accesso con password.
+
 ## Prossimi passi
 (Punto salvato il 29/11/2026 a fine sessione: tutto su `main`.)
 - Andrea prova ToucHACCP nuova (v2 interattiva) sul telefono e dice cosa
@@ -111,5 +123,8 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   chat): se accetta, ricifrare sia `haccp-dido/` sia `haccp-nuova/` con la
   nuova password e avvisarlo di comunicarla al personale.
 - Andrea prova ScanPocket sul telefono con bolle vere e riferisce.
-- ScanPocket, possibili aggiunte: collegamento con ToucHACCP (allegare le
-  bolle), lettura testo (OCR) con Tesseract.js, link dalla pagina principale.
+- Andrea prova sul telefono il tasto "Scansiona con ScanPocket" dentro
+  ToucHACCP nuova (Bolle e fatture).
+- ScanPocket, possibili aggiunte: lettura testo (OCR) con Tesseract.js,
+  link dalla pagina principale. Il filtro "Migliorato" su una foto finta
+  ha dato un colore giallastro: verificare con foto vere.
