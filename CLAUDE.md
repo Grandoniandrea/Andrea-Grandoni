@@ -24,6 +24,7 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
 | `haccp-pocket/` | App **ToucHACCP** + tutorial bolle e fatture (`bolle-fatture/`) |
 | `haccp-dido/` | Touch HACCP (versione Dido) con accesso, PWA (`manifest.json`, `sw.js`), pagina `installa/` e sensori |
 | `haccp-facile/`, `freddamente/` | Altre versioni di HACCP Pocket |
+| `medico/` | App **Corpo & Farmaci**: corpo umano 3D spiegato + bugiardini AIFA + armadietto di casa |
 
 ## Strumenti installati
 - `.claude/skills/modern-web-guidance` e `.claude/skills/chrome-extensions`
@@ -209,7 +210,33 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   scritta in alto ora è la data di oggi (le altre schede tengono il loro
   titolo). Funziona anche in tema scuro. Cache `haccp-nuova-v5`.
 
+- **Corpo & Farmaci** (06/12/2026, richiesta di Andrea: app medica per lui e
+  la famiglia) in `medico/`. Indirizzo:
+  https://grandoniandrea.github.io/Andrea-Grandoni/medico/
+  Scelte di Andrea: uso personale/famiglia, bugiardino = link ufficiale AIFA
+  (https://medicinali.aifa.gov.it/it/#/it/, confermato da Andrea), corpo
+  anatomico dettagliato. Corpo 3D: modello **BodyParts3D** (CC BY-SA 2.1 JP,
+  citato in Info; uomo adulto), 934 parti raggruppate in 68 zone toccabili,
+  ~600 mila triangoli, `corpo.glb` 2,2 MB (meshopt). Motore three.js 0.187
+  compilato in `motore3d.js` (sorgente e istruzioni in `medico/src/`).
+  Strati accendibili (pelle, scheletro, muscoli, nervi, cuore e vasi, ...),
+  ricerca ("ginocchio", "pancia"...), viste Fronte/Lato/Retro, tocco su una
+  parte → scheda (cos'è, a cosa serve, problemi comuni, medicinali usati
+  spesso con nota "con ricetta") e il resto diventa trasparente; "Avvicina",
+  "Solo questa". Testi in `dati.js` (oggetto `ZONE`). Tocco su un farmaco →
+  copia il nome e apre AIFA (il sito AIFA non ha un link diretto alla
+  ricerca, e dalla sessione cloud AIFA non si raggiunge). Sezioni:
+  Bugiardini (ricerca + come si legge + regole), Armadietto (medicinali di
+  casa con scadenza e "per chi", localStorage `corpo-farmaci-armadietto-v1`),
+  Info (112, centri antiveleni Niguarda/Bambino Gesù/Pavia, avvertenza
+  "solo informativa", crediti). PWA, cache `corpofarmaci-vN`. Testata in
+  Chromium (iPhone simulato), nessun errore. **Non ancora provata da Andrea
+  sul telefono.**
+
 ## Prossimi passi
+- Andrea prova Corpo & Farmaci sul telefono: velocità di caricamento,
+  fluidità del 3D, schede. Possibili aggiunte: modello femminile (altro
+  dataset), più testi per singoli muscoli/ossa, quiz.
 (Punto salvato il 29/11/2026 in tarda serata: tutto su `main`. Ultimi
 lavori: collegamento ScanPocket → ToucHACCP, guide Impeccable, revisione
 e correzioni grafiche di ToucHACCP nuova.)

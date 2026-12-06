@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corpo &amp; Farmaci</title>
+<meta name="description" content="Il corpo umano in 3D spiegato in italiano e i bugiardini ufficiali dei medicinali. Per uso personale e informativo.">
+<meta name="theme-color" content="#0e5e5a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Corpo &amp; Farmaci">
+<style>
+:root{
+  --verde:#0e5e5a; --verde-chiaro:#e3f0ee; --testo:#17201f; --tenue:#56635f;
+  --sfondo:#f4f6f5; --carta:#fff; --bordo:#d8e0dd; --rosso:#b3261e; --arancio:#b45309;
+  --raggio:16px; --barra:64px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--testo);background:var(--sfondo);
+  -webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{line-height:1.2;margin:0}
+.nascosto{display:none!important}
+
+/* Barra in alto */
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:var(--verde);color:#fff}
+header h1{font-size:18px;font-weight:700;flex:1}
+header .logo{width:28px;height:28px}
+
+/* Schede (pagine) */
+main{position:fixed;inset:0;padding-top:calc(env(safe-area-inset-top) + 52px);padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
+.pagina{height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+.contenuto{max-width:680px;margin:0 auto;padding:16px 16px 32px}
+
+/* Barra in basso */
+nav.tab{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);
+  background:var(--carta);border-top:1px solid var(--bordo);padding-bottom:env(safe-area-inset-bottom)}
+nav.tab button{height:var(--barra);border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:13px;color:var(--tenue)}
+nav.tab button svg{width:24px;height:24px}
+nav.tab button[aria-current="page"]{color:var(--verde);font-weight:700}
+
+/* ── Corpo 3D */
+#pag-corpo{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#ffffff 0%,#e4ecea 60%,#d3dedb 100%)}
+#tela{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.sopra{position:absolute;left:0;right:0;top:0;z-index:5;padding:10px 12px 0;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.sopra > *{pointer-events:auto}
+.cerca-parte{display:flex;gap:8px}
+.cerca-parte input{flex:1;min-width:0;height:44px;border:1px solid var(--bordo);border-radius:22px;padding:0 16px;background:rgba(255,255,255,.95)}
+.strati{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.strati::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--bordo);background:rgba(255,255,255,.92);
+  display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.chip .pallino{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.chip[aria-pressed="false"]{opacity:.55}
+.chip[aria-pressed="false"] .pallino{background:transparent!important}
+.risultati{background:#fff;border:1px solid var(--bordo);border-radius:14px;overflow:hidden;max-height:40vh;overflow-y:auto}
+.risultati button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 16px;min-height:44px;border-bottom:1px solid var(--bordo)}
+.risultati button small{color:var(--tenue)}
+.viste{position:absolute;right:10px;bottom:14px;z-index:5;display:flex;flex-direction:column;gap:8px}
+.tondo{width:48px;height:48px;border-radius:50%;border:1px solid var(--bordo);background:rgba(255,255,255,.95);font-size:12px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.suggerimento{position:absolute;left:12px;bottom:16px;z-index:4;max-width:60%;font-size:13px;color:var(--tenue);background:rgba(255,255,255,.85);
+  padding:8px 12px;border-radius:12px}
+.caricamento{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--tenue)}
+.barra-car{width:200px;height:8px;border-radius:4px;background:#d3dedb;overflow:hidden}
+.barra-car div{height:100%;width:0;background:var(--verde);transition:width .2s}
+
+/* Scheda della parte toccata */
+.scheda{position:absolute;left:0;right:0;bottom:0;z-index:10;background:var(--carta);border-radius:20px 20px 0 0;
+  box-shadow:0 -6px 24px rgba(0,0,0,.15);max-height:62%;display:flex;flex-direction:column;transition:transform .25s ease}
+.scheda.chiusa{transform:translateY(110%)}
+.scheda .maniglia{flex:none;padding:8px 16px 4px;display:flex;align-items:center;gap:10px}
+.scheda .maniglia::before{content:"";position:absolute;left:50%;top:6px;width:40px;height:4px;border-radius:2px;background:#cfd8d5;transform:translateX(-50%)}
+.scheda h2{font-size:21px;flex:1;padding-top:10px}
+.scheda .corpo-scheda{overflow:auto;padding:4px 16px 20px}
+.etichetta{display:inline-block;font-size:13px;padding:2px 10px;border-radius:10px;background:var(--verde-chiaro);color:var(--verde);font-weight:600}
+.azioni{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--bordo);background:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:inherit}
+.btn.pieno{background:var(--verde);border-color:var(--verde);color:#fff}
+.btn.piccolo{min-height:44px;padding:0 12px;font-size:14px}
+.chiudi{width:44px;height:44px;border-radius:50%;border:0;background:#eef2f1;font-size:22px;line-height:1}
+.sezione{margin-top:14px}
+.sezione h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--tenue);margin-bottom:6px}
+.sezione p{margin:0}
+.sezione ul{margin:0;padding-left:20px}
+.farmaco{border:1px solid var(--bordo);border-radius:12px;padding:10px 12px;margin-top:8px}
+.farmaco b{display:block}
+.farmaco .esempi{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.farmaco .esempi button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--verde);background:var(--verde-chiaro);color:var(--verde);font-size:14px}
+.farmaco .nota{font-size:14px;color:var(--arancio);margin-top:6px}
+.avviso{font-size:14px;color:var(--tenue);background:#fff8e6;border:1px solid #f1dca6;border-radius:12px;padding:10px 12px;margin-top:14px}
+
+/* ── Pagine di testo */
+.card{background:var(--carta);border:1px solid var(--bordo);border-radius:var(--raggio);padding:16px;margin-bottom:14px}
+.card h2{font-size:19px;margin-bottom:8px}
+.card p{margin:6px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],input[type=search],input[type=month],textarea,select{width:100%;min-height:48px;border:1px solid var(--bordo);border-radius:12px;padding:10px 14px;background:#fff}
+textarea{min-height:72px}
+.riga{display:flex;gap:8px;align-items:center}
+.riga > *{flex:1}
+.copiato{color:var(--verde);font-weight:600;font-size:14px;min-height:20px;margin-top:6px}
+details{border-top:1px solid var(--bordo);padding:10px 0}
+details summary{font-weight:600;min-height:32px;cursor:pointer}
+.voce{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--bordo)}
+.voce:first-child{border-top:0}
+.voce .info{flex:1;min-width:0}
+.voce .info b{display:block}
+.voce .info small{color:var(--tenue)}
+.stato{font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.stato.ok{background:#e3f4e7;color:#1f6b33}
+.stato.presto{background:#fff1db;color:var(--arancio)}
+.stato.scaduto{background:#fde4e2;color:var(--rosso)}
+.vuoto{color:var(--tenue);text-align:center;padding:16px 0}
+.numero{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bordo)}
+.numero:first-of-type{border-top:0}
+.numero a{font-weight:700;color:var(--verde);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.urgente{background:#fde4e2;border-color:#f3b8b3}
+
+@media (min-width:900px){
+  .scheda{left:auto;right:16px;bottom:16px;width:400px;border-radius:20px;max-height:calc(100% - 32px)}
+}
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#0e5e5a"/></svg>
+  <h1 id="titolo">Corpo &amp; Farmaci</h1>
+</header>
+
+<main>
+  <!-- CORPO 3D -->
+  <section id="pag-corpo" class="pagina">
+    <canvas id="tela" aria-label="Corpo umano in 3D: trascina per girarlo, pizzica per ingrandire, tocca una parte per la spiegazione"></canvas>
+    <div class="caricamento" id="caricamento">
+      <div>Carico il corpo umano…</div>
+      <div class="barra-car"><div id="barra-car"></div></div>
+    </div>
+    <div class="sopra">
+      <div class="cerca-parte">
+        <input id="cerca-parte" type="search" placeholder="Cerca: fegato, cuore, ginocchio…" autocomplete="off" aria-label="Cerca una parte del corpo">
+      </div>
+      <div class="risultati nascosto" id="risultati-parte"></div>
+      <div class="strati" id="strati" aria-label="Strati da mostrare"></div>
+    </div>
+    <div class="suggerimento" id="suggerimento">Trascina per girare, due dita per ingrandire. Tocca una parte per saperne di più.</div>
+    <div class="viste">
+      <button class="tondo" data-vista="davanti" aria-label="Vista davanti">Fronte</button>
+      <button class="tondo" data-vista="lato" aria-label="Vista di lato">Lato</button>
+      <button class="tondo" data-vista="dietro" aria-label="Vista dietro">Retro</button>
+    </div>
+    <div class="scheda chiusa" id="scheda" role="dialog" aria-labelledby="scheda-titolo">
+      <div class="maniglia">
+        <h2 id="scheda-titolo"></h2>
+        <button class="chiudi" id="scheda-chiudi" aria-label="Chiudi">×</button>
+      </div>
+      <div class="corpo-scheda" id="scheda-corpo"></div>
+    </div>
+  </section>
+
+  <!-- MEDICINALI -->
+  <section id="pag-farmaci" class="pagina nascosto">
+    <div class="contenuto">
+      <div class="card">
+        <h2>Cerca il bugiardino</h2>
+        <p>Il bugiardino ufficiale e aggiornato si trova nella Banca Dati dei Farmaci dell'<b>AIFA</b> (Agenzia Italiana del Farmaco).</p>
+        <form id="form-aifa">
+          <label for="nome-farmaco">Nome del medicinale o del principio attivo</label>
+          <input id="nome-farmaco" type="search" placeholder="es. Tachipirina, ibuprofene…" autocomplete="off" enterkeyhint="search">
+          <div class="azioni"><button class="btn pieno" type="submit">Apri il bugiardino su AIFA</button></div>
+        </form>
+        <div class="copiato" id="copiato" role="status"></div>
+        <p style="font-size:14px;color:var(--tenue)">Si apre il sito AIFA con il nome già copiato: tocca la casella di ricerca, incolla, poi scegli la confezione e apri il <b>“Foglio illustrativo”</b>.
+        Più comodo ancora: l'app gratuita <b>AIFA Medicinali</b> legge il codice a barre della scatola.</p>
+      </div>
+
+      <div class="card">
+        <h2>Come si legge un bugiardino</h2>
+        <p style="color:var(--tenue)">Tutti i fogli illustrativi hanno le stesse sezioni, sempre nello stesso ordine.</p>
+        <details><summary>1. Che cos'è e a cosa serve</summary><p>Per quali disturbi si usa e come agisce. Se il tuo disturbo non c'è, chiedi al medico o al farmacista.</p></details>
+        <details><summary>2. Cosa sapere prima di prenderlo</summary><p>La parte più importante: <b>quando non va preso</b> (controindicazioni), le avvertenze, gli altri medicinali con cui non va mischiato (interazioni), gravidanza, allattamento, guida.</p></details>
+        <details><summary>3. Come prenderlo</summary><p>Quanto, quante volte al giorno, per quanti giorni, a stomaco pieno o vuoto; cosa fare se dimentichi una dose o ne prendi troppo.</p></details>
+        <details><summary>4. Possibili effetti indesiderati</summary><p>Divisi per frequenza: “molto comune” (più di 1 persona su 10) fino a “molto raro” (meno di 1 su 10.000). Trovarne tanti è normale: sono elencati tutti quelli osservati, anche rarissimi.</p></details>
+        <details><summary>5. Come conservarlo</summary><p>Temperatura, luce, e per quanto tempo si può usare <b>dopo l'apertura</b> (sciroppi, colliri, gocce durano spesso poche settimane).</p></details>
+        <details><summary>6. Contenuto della confezione</summary><p>Principio attivo, eccipienti (importanti per chi ha allergie o intolleranze, es. lattosio) e chi lo produce.</p></details>
+      </div>
+
+      <div class="card">
+        <h2>Regole d'oro</h2>
+        <ul>
+          <li>Due medicinali diversi possono avere lo <b>stesso principio attivo</b>: controlla per non prenderne il doppio (es. paracetamolo in tanti prodotti per l'influenza).</li>
+          <li>Antibiotici solo con ricetta, e fino alla fine della cura.</li>
+          <li>Ai bambini dosi in base al <b>peso</b>, con il misurino della confezione.</li>
+          <li>Medicinali scaduti: nei contenitori appositi della farmacia, non nella spazzatura.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARMADIETTO -->
+  <section id="pag-armadietto" class="pagina nascosto">
+    <div class="contenuto">
+      <div class="card" id="riassunto-armadietto"></div>
+      <div class="card">
+        <h2>I medicinali di casa</h2>
+        <div id="lista-armadietto"></div>
+      </div>
+      <div class="card">
+        <h2 id="titolo-form">Aggiungi un medicinale</h2>
+        <form id="form-arm">
+          <input type="hidden" id="arm-id">
+          <label for="arm-nome">Nome</label>
+          <input id="arm-nome" type="text" required placeholder="es. Tachipirina 500 mg compresse">
+          <div class="riga">
+            <div><label for="arm-scad">Scadenza</label><input id="arm-scad" type="month" required></div>
+            <div><label for="arm-per">Per chi</label><input id="arm-per" type="text" placeholder="es. tutti, papà" list="persone"></div>
+          </div>
+          <datalist id="persone"></datalist>
+          <label for="arm-note">Note (dose consigliata dal medico, dove si tiene…)</label>
+          <textarea id="arm-note"></textarea>
+          <div class="azioni">
+            <button class="btn pieno" type="submit">Salva</button>
+            <button class="btn nascosto" type="button" id="arm-annulla">Annulla</button>
+          </div>
+        </form>
+        <p style="font-size:14px;color:var(--tenue)">I dati restano solo su questo telefono.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section id="pag-info" class="pagina nascosto">
+    <div class="contenuto">
+      <div class="card urgente">
+        <h2>In caso di emergenza</h2>
+        <div class="numero"><span>Emergenza sanitaria</span><a href="tel:112">112</a></div>
+        <div class="numero"><span>Centro antiveleni Milano – Niguarda (24 ore)</span><a href="tel:0266101029">02 6610 1029</a></div>
+        <div class="numero"><span>Centro antiveleni Roma – Bambino Gesù (24 ore)</span><a href="tel:0668593726">06 6859 3726</a></div>
+        <div class="numero"><span>Centro antiveleni Pavia – Maugeri (24 ore)</span><a href="tel:038224444">0382 24444</a></div>
+      </div>
+      <div class="card">
+        <h2>Da sapere</h2>
+        <p>Quest'app è <b>solo informativa</b>, per capire meglio il corpo e i medicinali. <b>Non sostituisce</b> il medico, il farmacista o il bugiardino.
+        I farmaci indicati nelle schede sono esempi comuni, non consigli di cura: prima di prendere un medicinale leggi il foglio illustrativo e, per quelli con ricetta, segui il medico.</p>
+      </div>
+      <div class="card">
+        <h2>Il modello 3D</h2>
+        <p>Modello anatomico <b>BodyParts3D</b>, © 2008 Life Science Integrated Database Center (DBCLS), licenza
+        <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.it" target="_blank" rel="noopener">CC BY-SA 2.1 Giappone</a>.
+        Modificato: semplificato e raggruppato in 68 zone. Il modello è di un uomo adulto.</p>
+        <p>Grafica 3D con three.js (licenza MIT).</p>
+      </div>
+      <div class="card">
+        <h2>Installa sul telefono</h2>
+        <p><b>iPhone:</b> in Safari tocca Condividi → “Aggiungi alla schermata Home”.<br><b>Android:</b> in Chrome menu ⋮ → “Installa app”.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tab" aria-label="Sezioni">
+  <button data-pag="corpo" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4.5" r="2.5"/><path d="M12 8v7M7 10l5-1 5 1M9 22l3-7 3 7"/></svg>Corpo 3D</button>
+  <button data-pag="farmaci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.5 8.5l5 7"/></svg>Bugiardini</button>
+  <button data-pag="armadietto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M9 11v2M15 11v2"/></svg>Armadietto</button>
+  <button data-pag="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</button>
+</nav>
+
+<script src="dati.js"></script>
+<script src="motore3d.js"></script>
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const AIFA = 'https://medicinali.aifa.gov.it/it/#/it/';
+
+// ───────── Navigazione tra le sezioni
+const TITOLI = { corpo: 'Corpo & Farmaci', farmaci: 'Bugiardini', armadietto: 'Armadietto di casa', info: 'Info e numeri utili' };
+function vai(pag) {
+  document.querySelectorAll('.pagina').forEach((p) => p.classList.toggle('nascosto', p.id !== 'pag-' + pag));
+  document.querySelectorAll('nav.tab button').forEach((b) => {
+    if (b.dataset.pag === pag) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  $('#titolo').textContent = TITOLI[pag];
+  if (pag === 'armadietto') disegnaArmadietto();
+  history.replaceState(null, '', '#' + pag);
+}
+document.querySelectorAll('nav.tab button').forEach((b) => b.addEventListener('click', () => vai(b.dataset.pag)));
+
+// ───────── Corpo 3D
+const sistemiDi = Object.fromEntries(Object.entries(ZONE).map(([id, z]) => [id, z.s]));
+const coloriSistema = Object.fromEntries(Object.entries(SISTEMI).map(([s, v]) => [s, v.colore]));
+const visibili = { pelle: false, scheletro: true, muscoli: false, nervoso: true, cardio: true, respiro: true, digerente: true, urinario: true, endocrino: true, sensi: true };
+
+const strati = $('#strati');
+for (const [s, v] of Object.entries(SISTEMI)) {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.dataset.sistema = s;
+  b.setAttribute('aria-pressed', visibili[s]);
+  b.innerHTML = `<span class="pallino" style="background:${v.colore}"></span>${esc(v.nome)}`;
+  b.addEventListener('click', () => {
+    const si = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', si);
+    corpo.isola(null); corpo.mostraSistema(s, si);
+  });
+  strati.append(b);
+}
+
+const corpo = Corpo3D.avvia($('#tela'), {
+  url: 'corpo.glb', sistemiDi, coloriSistema, visibili,
+  onProgress: (p) => { $('#barra-car').style.width = Math.round(p * 100) + '%'; },
+  onPronto: () => { $('#caricamento').remove(); },
+  onSelect: (id) => id ? apriScheda(id) : chiudiScheda(),
+});
+
+document.querySelectorAll('[data-vista]').forEach((b) => b.addEventListener('click', () => corpo.vista(b.dataset.vista)));
+
+function apriScheda(id) {
+  const z = ZONE[id]; if (!z) return;
+  // il sistema diventa visibile se era spento
+  const chip = strati.querySelector(`[data-sistema="${z.s}"]`);
+  if (chip) chip.setAttribute('aria-pressed', 'true');
+  $('#suggerimento').classList.add('nascosto');
+  $('#scheda-titolo').textContent = z.nome;
+  const farmaci = (z.f || []).map(([classe, esempi, nota]) => `
+    <div class="farmaco"><b>${esc(classe)}</b>
+      ${esempi.length ? `<div class="esempi">${esempi.map((e) => `<button data-farmaco="${esc(e)}">${esc(e)}</button>`).join('')}</div>` : ''}
+      ${nota ? `<div class="nota">${esc(nota)}</div>` : ''}</div>`).join('');
+  $('#scheda-corpo').innerHTML = `
+    <span class="etichetta">${esc(SISTEMI[z.s].nome)}</span>
+    <div class="azioni">
+      <button class="btn piccolo" id="b-inquadra">Avvicina</button>
+      <button class="btn piccolo" id="b-isola">${corpo.isolata === id ? 'Mostra tutto' : 'Solo questa'}</button>
+    </div>
+    <div class="sezione"><h3>Cos'è</h3><p>${esc(z.cosa)}</p></div>
+    <div class="sezione"><h3>A cosa serve</h3><p>${esc(z.serve)}</p></div>
+    ${z.problemi?.length ? `<div class="sezione"><h3>Problemi comuni</h3><ul>${z.problemi.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
+    ${farmaci ? `<div class="sezione"><h3>Medicinali che si usano spesso</h3><p style="font-size:14px;color:var(--tenue)">Tocca un nome per aprire il bugiardino.</p>${farmaci}</div>` : ''}
+    <div class="avviso">${z.rx ? 'Per questa parte del corpo molti farmaci richiedono la ricetta e il controllo del medico. ' : ''}Esempi solo informativi: non sono consigli di cura.</div>`;
+  $('#b-inquadra').onclick = () => corpo.inquadra(id);
+  $('#b-isola').onclick = () => {
+    const isola = corpo.isolata !== id;
+    corpo.isola(isola ? id : null);
+    $('#b-isola').textContent = isola ? 'Mostra tutto' : 'Solo questa';
+  };
+  $('#scheda-corpo').scrollTop = 0;
+  $('#scheda').classList.remove('chiusa');
+  if (innerWidth < 900) corpo.spazioSotto(0.55);
+}
+function chiudiScheda() { $('#scheda').classList.add('chiusa'); corpo.spazioSotto(0); }
+$('#scheda-chiudi').addEventListener('click', () => { corpo.seleziona(null, false); chiudiScheda(); });
+$('#scheda-corpo').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-farmaco]');
+  if (b) { vai('farmaci'); $('#nome-farmaco').value = b.dataset.farmaco; apriAifa(b.dataset.farmaco); }
+});
+
+// Ricerca di una parte del corpo
+const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const SINONIMI = { ginocchio: ['rotula', 'quadricipite'], gomito: ['avambraccioossa', 'tricipite'], polso: ['manoossa', 'avambraccioossa'], caviglia: ['gambaossa', 'piedeossa'],
+  schiena: ['colonna', 'schiena'], pancia: ['stomaco', 'tenue', 'addominali'], gola: ['laringe', 'esofago'], spalla: ['deltoide', 'scapola', 'spalla'],
+  testa: ['cervello', 'cranio'], petto: ['pettorali', 'torace', 'cuore'], braccio: ['omero', 'bicipite', 'tricipite'], coscia: ['femore', 'quadricipite'],
+  anca: ['bacino', 'anca'], intestino: ['tenue', 'crasso'], prostata: ['genitali'], tiroide: ['laringe'], sangue: ['cuore', 'vasi'], ossa: ['colonna', 'femore'],
+  achille: ['polpaccio'], sciatica: ['glutei', 'colonna'], vista: ['occhio'], udito: ['orecchio'], denti: ['denti'], costole: ['torace'] };
+$('#cerca-parte').addEventListener('input', (e) => {
+  const q = norm(e.target.value.trim());
+  const box = $('#risultati-parte');
+  if (q.length < 2) { box.classList.add('nascosto'); return; }
+  const trovati = new Set();
+  for (const [k, ids] of Object.entries(SINONIMI)) if (k.startsWith(q) || q.startsWith(k)) ids.forEach((i) => trovati.add(i));
+  for (const [id, z] of Object.entries(ZONE)) {
+    if (norm(z.nome).includes(q) || norm(z.cosa).includes(q) || z.problemi?.some((p) => norm(p).includes(q))) trovati.add(id);
+  }
+  const lista = [...trovati].slice(0, 8);
+  box.innerHTML = lista.length ? lista.map((id) => `<button data-zona="${id}">${esc(ZONE[id].nome)} <small>· ${esc(SISTEMI[ZONE[id].s].nome)}</small></button>`).join('')
+    : '<div class="vuoto">Nessuna parte trovata</div>';
+  box.classList.remove('nascosto');
+});
+$('#risultati-parte').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-zona]'); if (!b) return;
+  $('#risultati-parte').classList.add('nascosto');
+  $('#cerca-parte').value = ''; $('#cerca-parte').blur();
+  corpo.seleziona(b.dataset.zona); corpo.inquadra(b.dataset.zona);
+});
+
+// ───────── Bugiardini (AIFA)
+async function apriAifa(nome) {
+  nome = (nome || '').trim();
+  let msg = '';
+  if (nome) {
+    try { await navigator.clipboard.writeText(nome); msg = `“${nome}” copiato: incollalo nella ricerca AIFA.`; }
+    catch { msg = `Cerca “${nome}” nella ricerca AIFA.`; }
+  }
+  $('#copiato').textContent = msg;
+  window.open(AIFA, '_blank', 'noopener');
+}
+$('#form-aifa').addEventListener('submit', (e) => { e.preventDefault(); apriAifa($('#nome-farmaco').value); });
+
+// ───────── Armadietto di casa
+const CHIAVE = 'corpo-farmaci-armadietto-v1';
+const leggi = () => { try { return JSON.parse(localStorage.getItem(CHIAVE)) || []; } catch { return []; } };
+const scrivi = (l) => localStorage.setItem(CHIAVE, JSON.stringify(l));
+function statoScadenza(mese) {
+  if (!mese) return { cls: 'ok', txt: '' };
+  const [a, m] = mese.split('-').map(Number);
+  const fine = new Date(a, m, 0, 23, 59);   // ultimo giorno del mese
+  const giorni = (fine - new Date()) / 864e5;
+  const txt = fine.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+  if (giorni < 0) return { cls: 'scaduto', txt: 'Scaduto', data: txt };
+  if (giorni < 60) return { cls: 'presto', txt: 'Scade presto', data: txt };
+  return { cls: 'ok', txt: 'Valido', data: txt };
+}
+function disegnaArmadietto() {
+  const l = leggi().sort((a, b) => (a.scad || '9999').localeCompare(b.scad || '9999'));
+  const conta = { scaduto: 0, presto: 0 };
+  $('#lista-armadietto').innerHTML = l.length ? l.map((x) => {
+    const s = statoScadenza(x.scad); conta[s.cls] = (conta[s.cls] || 0) + 1;
+    return `<div class="voce"><div class="info"><b>${esc(x.nome)}</b>
+      <small>Scade: ${esc(s.data || '—')}${x.per ? ' · per ' + esc(x.per) : ''}</small>
+      ${x.note ? `<div style="font-size:14px;margin-top:4px">${esc(x.note)}</div>` : ''}
+      <div class="azioni" style="margin:8px 0 0">
+        <button class="btn piccolo" data-bug="${x.id}">Bugiardino</button>
+        <button class="btn piccolo" data-mod="${x.id}">Modifica</button>
+        <button class="btn piccolo" data-del="${x.id}" style="color:var(--rosso)">Elimina</button></div></div>
+      <span class="stato ${s.cls}">${s.txt}</span></div>`;
+  }).join('') : '<div class="vuoto">Ancora nessun medicinale. Aggiungine uno qui sotto.</div>';
+  $('#riassunto-armadietto').innerHTML = `<h2>${l.length} medicinal${l.length === 1 ? 'e' : 'i'} in casa</h2>
+    <p>${conta.scaduto ? `<span class="stato scaduto">${conta.scaduto} scadut${conta.scaduto === 1 ? 'o' : 'i'}</span> ` : ''}
+    ${conta.presto ? `<span class="stato presto">${conta.presto} in scadenza entro 2 mesi</span>` : ''}
+    ${!conta.scaduto && !conta.presto ? (l.length ? 'Tutto in regola con le scadenze.' : 'Segna qui le scadenze per non trovarti con farmaci scaduti.') : ''}</p>
+    ${conta.scaduto ? '<p style="font-size:14px;color:var(--tenue)">I medicinali scaduti vanno portati nei contenitori della farmacia.</p>' : ''}`;
+  $('#persone').innerHTML = [...new Set(l.map((x) => x.per).filter(Boolean))].map((p) => `<option value="${esc(p)}">`).join('');
+}
+function svuotaForm() {
+  $('#form-arm').reset(); $('#arm-id').value = '';
+  $('#titolo-form').textContent = 'Aggiungi un medicinale';
+  $('#arm-annulla').classList.add('nascosto');
+}
+$('#form-arm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const l = leggi(), id = $('#arm-id').value || String(Date.now());
+  const voce = { id, nome: $('#arm-nome').value.trim(), scad: $('#arm-scad').value, per: $('#arm-per').value.trim(), note: $('#arm-note').value.trim() };
+  const i = l.findIndex((x) => x.id === id);
+  if (i >= 0) l[i] = voce; else l.push(voce);
+  scrivi(l); svuotaForm(); disegnaArmadietto();
+  $('#pag-armadietto').scrollTo({ top: 0, behavior: 'smooth' });
+});
+$('#arm-annulla').addEventListener('click', svuotaForm);
+$('#lista-armadietto').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const l = leggi();
+  if (b.dataset.bug) { const x = l.find((v) => v.id === b.dataset.bug); vai('farmaci'); $('#nome-farmaco').value = x.nome; apriAifa(x.nome); }
+  if (b.dataset.del) { const x = l.find((v) => v.id === b.dataset.del); if (confirm(`Eliminare “${x.nome}”?`)) { scrivi(l.filter((v) => v.id !== b.dataset.del)); disegnaArmadietto(); } }
+  if (b.dataset.mod) {
+    const x = l.find((v) => v.id === b.dataset.mod);
+    $('#arm-id').value = x.id; $('#arm-nome').value = x.nome; $('#arm-scad').value = x.scad || ''; $('#arm-per').value = x.per || ''; $('#arm-note').value = x.note || '';
+    $('#titolo-form').textContent = 'Modifica medicinale'; $('#arm-annulla').classList.remove('nascosto');
+    $('#form-arm').scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+// Avvio
+const inizio = location.hash.slice(1);
+if (TITOLI[inizio]) vai(inizio);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
