@@ -59,6 +59,15 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   Modalità locale, senza chiavi (sottotitoli del video; config
   `~/.config/watch/.env`). Provata su "Me at the zoo": ok. Per video senza
   sottotitoli servirebbe WhisperX locale o una chiave (Gemini/Groq/OpenAI).
+- **Ponytail** (DietrichGebert/ponytail v5.3.3, commit ebd8654, controllato
+  il 06/12/2026): fa scrivere a Claude meno codice e più semplice. Installato
+  **solo sul Mac** come plugin (marketplace locale
+  `~/.claude/ponytail-sorgente`, ambito utente). Si attiva da solo a ogni
+  sessione; si spegne con "stop ponytail", si toglie con
+  `/plugin remove ponytail`. Comandi: `/ponytail lite|full|ultra`.
+- **Wayfinder** (mattpocock/skills) controllato: sicuro ma non serve, non
+  installato. **OmniRoute** controllato e sconsigliato (manda tutto a servizi
+  IA di terzi), non installato.
 - **agent-desktop** (vercel-labs): controllata, NON installata; spiegato ad
   Andrea il rischio del permesso Accessibilità, in attesa di sua scelta.
 
