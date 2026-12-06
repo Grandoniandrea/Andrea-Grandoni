@@ -58,7 +58,10 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   `/opt/homebrew/bin/python3.12`. Installati con brew `yt-dlp` e `deno`.
   Modalità locale, senza chiavi (sottotitoli del video; config
   `~/.config/watch/.env`). Provata su "Me at the zoo": ok. Per video senza
-  sottotitoli servirebbe WhisperX locale o una chiave (Gemini/Groq/OpenAI).
+  sottotitoli: **WhisperX installato** (06/12/2026, modello "small", in
+  `~/.cache/watch/whisperx-venv`): trascrive l'audio sul Mac, niente cloud.
+  Si possono analizzare i link TikTok anche da questa chat: lanciare
+  `watch.py` sul Mac con `_host`.
 - **Ponytail** (DietrichGebert/ponytail v5.3.3, commit ebd8654, controllato
   il 06/12/2026): fa scrivere a Claude meno codice e più semplice. Installato
   **solo sul Mac** come plugin (marketplace locale
