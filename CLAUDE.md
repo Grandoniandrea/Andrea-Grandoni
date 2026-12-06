@@ -40,6 +40,11 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   `.gitignore` li esclude). Pensata per Claude Code su computer: nella
   sessione cloud la pagina di controllo (127.0.0.1) non si apre dal telefono
   e la cartella Firma si perde a fine sessione.
+  **Installata anche sul Mac di Andrea** (06/12/2026, da sessione cloud
+  collegata al Mac): `~/.claude/skills/firma`, Python dedicato
+  `.venv` (3.12, quello di sistema è 3.9), SKILL.md modificato per usarlo,
+  guardia in `~/.claude/settings.json` (copia di prima:
+  `settings.json.prima-di-firma`). 12 test ok sul Mac.
 
 ## Regole di lavoro
 - Lavorare sul ramo indicato dalla sessione, fare commit spesso con messaggi in
