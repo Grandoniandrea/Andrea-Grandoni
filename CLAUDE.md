@@ -77,6 +77,12 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   Terminale** con `cd ~/Insomnia-sorgente && ./scripts/install.sh`.
   Disinstallare: `./scripts/uninstall.sh`. Usare su superficie ventilata,
   mai in borsa.
+- **trucchi-logic** (creata il 06/12/2026, solo sul Mac mini in
+  `~/.claude/skills/trucchi-logic/SKILL.md`): raccolta di scorciatoie Logic
+  Pro dai video che Andrea manda (prima fonte: SEIDS, YouTube PkMp2mWlb5U).
+  Per aggiungere un video: analizzarlo con `watch.py` sul Mac e aggiungere i
+  trucchi nella sezione giusta + riga in "Fonti". Nota: YouTube può dare la
+  traccia doppiata (es. arabo); usare `--sub-lang en` se serve.
 - **Webcam di casa dal Mac mini** (06/12/2026): il computer collegato
   ("Mac-mini-di-Andrea", Mac16,11) ha una webcam "USB Live Camera".
   Quando Andrea scrive "fai vedere casa": `open -a Terminal
