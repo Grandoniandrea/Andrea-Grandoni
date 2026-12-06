@@ -69,7 +69,7 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   installato. **OmniRoute** controllato e sconsigliato (manda tutto a servizi
   IA di terzi), non installato.
 - **agent-desktop** (vercel-labs): controllata, NON installata; spiegato ad
-  Andrea il rischio del permesso Accessibilità, in attesa di sua scelta.
+  Andrea il rischio del permesso Accessibilità; Andrea ha deciso di non installarla (06/12/2026). Non riproporre Wayfinder, OmniRoute, agent-desktop.
 
 ## Regole di lavoro
 - Lavorare sul ramo indicato dalla sessione, fare commit spesso con messaggi in
