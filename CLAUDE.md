@@ -33,6 +33,13 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   programma `scripts/impeccable` (si scarica da solo) e gli hook automatici
   NON sono installati di proposito. Usarla per revisioni di grafica, ma
   proporre i cambi ad Andrea prima di toccare colori/font.
+- `.claude/skills/firma` (da sebyrockcostantino/skill-firma, codice controllato
+  il 06/12/2026, 12 test ok): compila e firma PDF con la firma salvata. Comando
+  `/firma`. Hook `guardia.py` attivo in `.claude/settings.json`. Firma e dati
+  stanno in `~/Documents/Firma`, **mai nel repository** (sito pubblico;
+  `.gitignore` li esclude). Pensata per Claude Code su computer: nella
+  sessione cloud la pagina di controllo (127.0.0.1) non si apre dal telefono
+  e la cartella Firma si perde a fine sessione.
 
 ## Regole di lavoro
 - Lavorare sul ramo indicato dalla sessione, fare commit spesso con messaggi in
