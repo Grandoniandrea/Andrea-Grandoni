@@ -65,6 +65,15 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   `~/.claude/ponytail-sorgente`, ambito utente). Si attiva da solo a ogni
   sessione; si spegne con "stop ponytail", si toglie con
   `/plugin remove ponytail`. Comandi: `/ponytail lite|full|ultra`.
+- **Insomnia** (krishhgg/Insomnia v0.2.0, commit 7b00449, controllato il
+  06/12/2026): app barra dei menu del Mac che tiene sveglio il MacBook (anche
+  a schermo chiuso) per un tempo deciso. Sorgente scaricato e compilato con
+  successo in `~/Insomnia-sorgente`. L'installazione finale chiede la
+  password del Mac (regola sudoers `/etc/sudoers.d/insomnia` per 4 comandi
+  `pmset`, più un controllo automatico ogni minuto): la lancia **Andrea dal
+  Terminale** con `cd ~/Insomnia-sorgente && ./scripts/install.sh`.
+  Disinstallare: `./scripts/uninstall.sh`. Usare su superficie ventilata,
+  mai in borsa.
 - **Wayfinder** (mattpocock/skills) controllato: sicuro ma non serve, non
   installato. **OmniRoute** controllato e sconsigliato (manda tutto a servizi
   IA di terzi), non installato.
