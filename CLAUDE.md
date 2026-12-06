@@ -50,6 +50,17 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   (`/console-reverse`, `/console-mod`, ...). Installata **solo sul Mac** in
   `~/.claude/skills/console-*`, sorgente in `~/.claude/console-skill-sorgente`.
   559 test ok. Servono anche PS2Recomp, Ghidra e un disco PS2 di Andrea.
+- **watch / claude-video** (bradautomates/claude-video, commit 03ceb42,
+  controllato il 06/12/2026): `/watch <link o file>` → fotogrammi +
+  trascrizione con minutaggio, poi si può farne una skill. Installata **solo
+  sul Mac** in `~/.claude/skills/watch` (copiata, non come plugin: niente hook
+  all'avvio), sorgente in `~/.claude/claude-video-sorgente`. SKILL.md usa
+  `/opt/homebrew/bin/python3.12`. Installati con brew `yt-dlp` e `deno`.
+  Modalità locale, senza chiavi (sottotitoli del video; config
+  `~/.config/watch/.env`). Provata su "Me at the zoo": ok. Per video senza
+  sottotitoli servirebbe WhisperX locale o una chiave (Gemini/Groq/OpenAI).
+- **agent-desktop** (vercel-labs): controllata, NON installata; spiegato ad
+  Andrea il rischio del permesso Accessibilità, in attesa di sua scelta.
 
 ## Regole di lavoro
 - Lavorare sul ramo indicato dalla sessione, fare commit spesso con messaggi in
