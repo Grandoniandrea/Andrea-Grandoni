@@ -74,6 +74,18 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   Terminale** con `cd ~/Insomnia-sorgente && ./scripts/install.sh`.
   Disinstallare: `./scripts/uninstall.sh`. Usare su superficie ventilata,
   mai in borsa.
+- **Webcam di casa dal Mac mini** (06/12/2026): il computer collegato
+  ("Mac-mini-di-Andrea", Mac16,11) ha una webcam "USB Live Camera".
+  Quando Andrea scrive "fai vedere casa": `open -a Terminal
+  /Users/andreagrandoni/foto-casa.command`, aspettare ~8 s, poi Read di
+  `/Users/andreagrandoni/Pictures/casa/ultima.jpg` (copie con data nella
+  stessa cartella). Lo script usa ffmpeg 1280x720@10fps con `-ss 1.5`
+  (a 1920x1080 l'immagine arriva verde). Va lanciato **tramite Terminale**:
+  il permesso Fotocamera è dato a Terminale; ffmpeg lanciato direttamente da
+  Claude si blocca senza avviso. Mac mini: stop automatico già disattivato.
+  Ogni comando sul Mac chiede l'approvazione di Andrea: se non risponde il
+  collegamento cade. FaceTime: stesso Apple ID su Mac e iPhone, servirebbe
+  un secondo Apple ID (non fatto). Insomnia non serve sul Mac mini.
 - **Wayfinder** (mattpocock/skills) controllato: sicuro ma non serve, non
   installato. **OmniRoute** controllato e sconsigliato (manda tutto a servizi
   IA di terzi), non installato.
