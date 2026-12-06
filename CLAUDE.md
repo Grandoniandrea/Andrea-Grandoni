@@ -45,6 +45,11 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   `.venv` (3.12, quello di sistema è 3.9), SKILL.md modificato per usarlo,
   guardia in `~/.claude/settings.json` (copia di prima:
   `settings.json.prima-di-firma`). 12 test ok sul Mac.
+- **console-skill** (Jakeschincariol/console-skill, commit a508929, codice
+  controllato il 06/12/2026): 11 skill per portare giochi PS2 su PC
+  (`/console-reverse`, `/console-mod`, ...). Installata **solo sul Mac** in
+  `~/.claude/skills/console-*`, sorgente in `~/.claude/console-skill-sorgente`.
+  559 test ok. Servono anche PS2Recomp, Ghidra e un disco PS2 di Andrea.
 
 ## Regole di lavoro
 - Lavorare sul ramo indicato dalla sessione, fare commit spesso con messaggi in
