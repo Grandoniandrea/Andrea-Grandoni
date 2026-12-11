@@ -233,7 +233,17 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   Chromium (iPhone simulato), nessun errore. **Non ancora provata da Andrea
   sul telefono.**
 
+- **Routine pelle** (11/12/2026, solo consigli in chat, niente codice nel
+  repository): pagina privata (artifact) "Routine pelle"
+  https://claude.ai/artifact/5hBPkWvvhapwK5ZBijMyru con spunte
+  mattina/sera, griglia di 12 settimane, partenza graduale e prodotti
+  ordinati. Dettagli personali e di salute **non** vanno nel repository
+  (sito pubblico): stanno solo nella pagina privata e nella chat.
+
 ## Prossimi passi
+- Routine pelle: si parte il 22/12/2026 (quando arrivano gli ultimi
+  prodotti); Andrea mette la data in "Giorno di inizio". A marzo confronto
+  foto prima/dopo. Domande per il dermatologo già suggerite in chat.
 - Andrea prova Corpo & Farmaci sul telefono: velocità di caricamento,
   fluidità del 3D, schede. Possibili aggiunte: modello femminile (altro
   dataset), più testi per singoli muscoli/ossa, quiz.
