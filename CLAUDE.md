@@ -240,7 +240,18 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   ordinati. Dettagli personali e di salute **non** vanno nel repository
   (sito pubblico): stanno solo nella pagina privata e nella chat.
 
+- **Pratica TFR col nuovo lavoro** (12/12/2026, solo chat e Gmail, niente
+  nel repository): il datore di lavoro chiedeva conferma dell'IBAN del fondo
+  pensione dove va il TFR. Controllati il modulo di adesione e l'estratto
+  conto: confermato. Mandate da Andrea due mail (preparate come bozze Gmail):
+  una al fondo (cambio indirizzo + conferma IBAN, con documento allegato) e
+  una al datore di lavoro (conferma IBAN). Numeri, indirizzi e documenti
+  **non vanno nel repository** (sito pubblico).
+
 ## Prossimi passi
+- Pratica TFR: aspettare la risposta del fondo pensione; se dà un IBAN
+  diverso o chiede un modulo per il nuovo datore di lavoro, aiutare Andrea.
+  Controllo: busta paga di gennaio e prossimo estratto conto (marzo).
 - Routine pelle: si parte il 22/12/2026 (quando arrivano gli ultimi
   prodotti); Andrea mette la data in "Giorno di inizio". A marzo confronto
   foto prima/dopo. Domande per il dermatologo già suggerite in chat.
