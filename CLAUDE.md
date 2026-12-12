@@ -252,6 +252,12 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
 - Pratica TFR: aspettare la risposta del fondo pensione; se dà un IBAN
   diverso o chiede un modulo per il nuovo datore di lavoro, aiutare Andrea.
   Controllo: busta paga di gennaio e prossimo estratto conto (marzo).
+- **Iscrizione a Previambiente** (fondo di categoria del contratto FISE
+  servizi ambientali, consigliato dal nipote): Andrea ha chiesto aiuto per
+  iscriversi. Passi: chiedere al datore di lavoro modulo e percentuali
+  (lavoratore/azienda), compilare, poi chiedere al fondo attuale spese di
+  uscita e trasferire la posizione. Motivo: contributo dell'azienda (perso
+  nel fondo privato) e costi più bassi. Cifre esatte da verificare.
 - Routine pelle: si parte il 22/12/2026 (quando arrivano gli ultimi
   prodotti); Andrea mette la data in "Giorno di inizio". A marzo confronto
   foto prima/dopo. Domande per il dermatologo già suggerite in chat.
