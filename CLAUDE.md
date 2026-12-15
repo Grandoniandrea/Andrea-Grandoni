@@ -102,8 +102,11 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   niente telemetria, firmata e notarizzata da Apple (verificati firma e
   SHA256). Installata **solo sul Mac mini** in `/Applications/Craft
   Anything.app` (CLI dentro `Contents/MacOS/craft-anything-cli`,
-  `doctor` ok). NON eseguito `setup` (collegherebbe skill/MCP a Claude
-  Code, Cursor, ecc.): farlo solo se Andrea lo chiede. Avvisato: usarla su
+  `doctor` ok). Collegata a Claude Code su richiesta di Andrea
+  (`setup --client claude_code`, senza `--allow-run`): server MCP
+  "craft-anything" in `~/.claude.json` (copia di prima:
+  `~/.claude.json.craft-anything.backup`) e skill
+  `~/.claude/skills/craft-anything`. Non collegata a Cursor/Codex/altri. Avvisato: usarla su
   cose proprie, non dare "always allow" ai comandi. Alpha.
 - **Wayfinder** (mattpocock/skills) controllato: sicuro ma non serve, non
   installato. **OmniRoute** controllato e sconsigliato (manda tutto a servizi
