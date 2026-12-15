@@ -96,6 +96,15 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   Ogni comando sul Mac chiede l'approvazione di Andrea: se non risponde il
   collegamento cade. FaceTime: stesso Apple ID su Mac e iPhone, servirebbe
   un secondo Apple ID (non fatto). Insomnia non serve sul Mac mini.
+- **Craft Anything** (storytold/craft-anything v0.7.0, codice controllato
+  il 15/12/2026, visto su TikTok): app per Mac che studia un sito/app/gioco
+  e fa creare a Claude Code una versione propria. Open source (Rust),
+  niente telemetria, firmata e notarizzata da Apple (verificati firma e
+  SHA256). Installata **solo sul Mac mini** in `/Applications/Craft
+  Anything.app` (CLI dentro `Contents/MacOS/craft-anything-cli`,
+  `doctor` ok). NON eseguito `setup` (collegherebbe skill/MCP a Claude
+  Code, Cursor, ecc.): farlo solo se Andrea lo chiede. Avvisato: usarla su
+  cose proprie, non dare "always allow" ai comandi. Alpha.
 - **Wayfinder** (mattpocock/skills) controllato: sicuro ma non serve, non
   installato. **OmniRoute** controllato e sconsigliato (manda tutto a servizi
   IA di terzi), non installato.
