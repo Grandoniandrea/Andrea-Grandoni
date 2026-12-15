@@ -106,7 +106,13 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   (`setup --client claude_code`, senza `--allow-run`): server MCP
   "craft-anything" in `~/.claude.json` (copia di prima:
   `~/.claude.json.craft-anything.backup`) e skill
-  `~/.claude/skills/craft-anything`. Non collegata a Cursor/Codex/altri. Avvisato: usarla su
+  `~/.claude/skills/craft-anything`. Non collegata a Cursor/Codex/altri.
+  Sul Mac la prova si è fermata: Claude Code lì **non ha l'accesso**
+  (Andrea deve fare `claude auth login` nel Terminale). Prova fatta allora
+  nella sessione cloud (versione Linux, sito servito in locale, clean room,
+  1 giro, `--unattended`): copia del biglietto da visita al 96% in ~10
+  minuti, ma senza la foto di Andrea (Craft Anything non copia le foto
+  senza un sì esplicito). Copia non salvata nel repository. Avvisato: usarla su
   cose proprie, non dare "always allow" ai comandi. Alpha.
 - **Wayfinder** (mattpocock/skills) controllato: sicuro ma non serve, non
   installato. **OmniRoute** controllato e sconsigliato (manda tutto a servizi
