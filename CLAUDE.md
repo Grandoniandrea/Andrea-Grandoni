@@ -258,9 +258,13 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   (lavoratore/azienda), compilare, poi chiedere al fondo attuale spese di
   uscita e trasferire la posizione. Motivo: contributo dell'azienda (perso
   nel fondo privato) e costi più bassi. Cifre esatte da verificare.
-- Routine pelle: si parte il 22/12/2026 (quando arrivano gli ultimi
-  prodotti); Andrea mette la data in "Giorno di inizio". A marzo confronto
-  foto prima/dopo. Domande per il dermatologo già suggerite in chat.
+- Routine pelle (aggiornato 15/12/2026): arrivati 3 prodotti su 5,
+  controllati con le foto (confezioni estere ma originali). Mancano gli
+  ultimi 2, in arrivo il 22/12: Andrea manda la foto per il controllo. Si
+  parte il 22/12 (prima sera della crema la sera del 24/12, come da
+  paginetta); Andrea mette la data in "Giorno di inizio". Fino ad allora
+  solo idratante. A marzo confronto foto prima/dopo. Domande per il
+  dermatologo già suggerite in chat.
 - Andrea prova Corpo & Farmaci sul telefono: velocità di caricamento,
   fluidità del 3D, schede. Possibili aggiunte: modello femminile (altro
   dataset), più testi per singoli muscoli/ossa, quiz.
