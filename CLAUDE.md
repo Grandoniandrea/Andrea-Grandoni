@@ -275,7 +275,14 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   **Report** (stile da esempio di Andrea): foto con zone da curare toccabili
   (protezione, macchie, rughe, zampe di gallina), costanza per ogni crema,
   prossimo Retinal e prossima foto. Foto del viso sostituita con quella a
-  collo scoperto (16/12 sera). Versione artifact 1797448647-682c.
+  collo scoperto (16/12 sera). Aggiunti poi: riquadro "Oggi" con passi e
+  "Fatti x/y", diario della pelle (bene/pizzica/rossa/si spella, consiglio
+  automatico: 2 giorni rossa/spella = salta Retinal), foto dei progressi
+  (ovale guida, salvate solo sul telefono in IndexedDB, confronto prima/dopo),
+  scorte dei prodotti con data di riordino, riepilogo per il dermatologo
+  (#riepilogo, note, copia/stampa), rete di linee sul viso durante la
+  scansione. Versione artifact 1797449528-e95b. Promemoria nel Google
+  Calendar: proposti, da confermare orari con Andrea.
 
 - **Pratica TFR col nuovo lavoro** (12/12/2026, solo chat e Gmail, niente
   nel repository): il datore di lavoro chiedeva conferma dell'IBAN del fondo
