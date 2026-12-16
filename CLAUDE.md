@@ -281,7 +281,7 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   (ovale guida, salvate solo sul telefono in IndexedDB, confronto prima/dopo),
   scorte dei prodotti con data di riordino, riepilogo per il dermatologo
   (#riepilogo, note, copia/stampa), rete di linee sul viso durante la
-  scansione. Versione artifact 1797449528-e95b. Promemoria creati nel
+  scansione. Versione artifact 1797451993-5397. Promemoria creati nel
   Google Calendar di Andrea (16/12, eventi privati, fino al 9/3/2027):
   mattina lun–ven 4:45 (si alza alle 4:30), weekend 8:00 da spostare lui,
   Retinal 20:30 nelle sere giuste (3 serie per le 3 fasi), foto di
