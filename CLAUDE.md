@@ -271,7 +271,10 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   e **simulatore sulla foto del viso di Andrea** (`img/viso.jpg`
   dell'artifact, mai nel repository): scansione, puntini con nome della
   zona, tratti, crema sfumata, zone rosse da evitare, per ogni prodotto.
-  Versione artifact 1797448090-bd2c (il simulatore parte sempre col tasto, anche con "Riduci movimento" attivo).
+  Il simulatore parte sempre col tasto, anche con "Riduci movimento". Scheda
+  **Report** (stile da esempio di Andrea): foto con zone da curare toccabili
+  (protezione, macchie, rughe, zampe di gallina), costanza per ogni crema,
+  prossimo Retinal e prossima foto. Versione artifact 1797448570-04af.
 
 - **Pratica TFR col nuovo lavoro** (12/12/2026, solo chat e Gmail, niente
   nel repository): il datore di lavoro chiedeva conferma dell'IBAN del fondo
