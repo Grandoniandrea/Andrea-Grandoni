@@ -281,8 +281,11 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   (ovale guida, salvate solo sul telefono in IndexedDB, confronto prima/dopo),
   scorte dei prodotti con data di riordino, riepilogo per il dermatologo
   (#riepilogo, note, copia/stampa), rete di linee sul viso durante la
-  scansione. Versione artifact 1797449528-e95b. Promemoria nel Google
-  Calendar: proposti, da confermare orari con Andrea.
+  scansione. Versione artifact 1797449528-e95b. Promemoria creati nel
+  Google Calendar di Andrea (16/12, eventi privati, fino al 9/3/2027):
+  mattina lun–ven 4:45 (si alza alle 4:30), weekend 8:00 da spostare lui,
+  Retinal 20:30 nelle sere giuste (3 serie per le 3 fasi), foto di
+  controllo 13/1, 10/2, 9/3 alle 18:00. Orari modificabili da Andrea.
 
 - **Pratica TFR col nuovo lavoro** (12/12/2026, solo chat e Gmail, niente
   nel repository): il datore di lavoro chiedeva conferma dell'IBAN del fondo
