@@ -257,6 +257,13 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   mattina/sera, griglia di 12 settimane, partenza graduale e prodotti
   ordinati. Dettagli personali e di salute **non** vanno nel repository
   (sito pubblico): stanno solo nella pagina privata e nella chat.
+  Aggiornata il 16/12/2026: ogni passo (mattina/sera, numerati) ha la foto
+  del prodotto (scatole di Andrea, scontornate e raddrizzate, tutte della
+  stessa misura, file `img/*.png` dell'artifact), riga breve + "Come si fa"
+  con la spiegazione completa, spunta; "Prossimi giorni" (7 giorni con sere
+  di Retinal e date speciali); inizio fissato al 16/12/2026 (localStorage
+  `routine-pelle-v1`, campo `set` se Andrea cambia la data). Sorgente solo
+  nello scratchpad: per modifiche rileggere l'artifact con read_artifact.
 
 - **Pratica TFR col nuovo lavoro** (12/12/2026, solo chat e Gmail, niente
   nel repository): il datore di lavoro chiedeva conferma dell'IBAN del fondo
@@ -276,13 +283,12 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   (lavoratore/azienda), compilare, poi chiedere al fondo attuale spese di
   uscita e trasferire la posizione. Motivo: contributo dell'azienda (perso
   nel fondo privato) e costi più bassi. Cifre esatte da verificare.
-- Routine pelle (aggiornato 15/12/2026): arrivati 3 prodotti su 5,
-  controllati con le foto (confezioni estere ma originali). Mancano gli
-  ultimi 2, in arrivo il 22/12: Andrea manda la foto per il controllo. Si
-  parte il 22/12 (prima sera della crema la sera del 24/12, come da
-  paginetta); Andrea mette la data in "Giorno di inizio". Fino ad allora
-  solo idratante. A marzo confronto foto prima/dopo. Domande per il
-  dermatologo già suggerite in chat.
+- Routine pelle (aggiornato 16/12/2026): arrivati **tutti e 5** i prodotti,
+  controllati con le foto (alcune confezioni estere ma originali). Iniziata
+  il 16/12/2026; prima sera di crema giovedì 17/12; prodotto per le macchie
+  dal 30/12; tutte le sere dal 13/01/2027. Chiedere ad Andrea come reagisce
+  la pelle. A marzo confronto foto prima/dopo. Domande per il dermatologo
+  già suggerite in chat.
 - Andrea prova Corpo & Farmaci sul telefono: velocità di caricamento,
   fluidità del 3D, schede. Possibili aggiunte: modello femminile (altro
   dataset), più testi per singoli muscoli/ossa, quiz.
