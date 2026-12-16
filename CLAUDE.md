@@ -275,7 +275,7 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   **Report** (stile da esempio di Andrea): foto con zone da curare toccabili
   (protezione, macchie, rughe, zampe di gallina), costanza per ogni crema,
   prossimo Retinal e prossima foto. Foto del viso sostituita con quella a
-  collo scoperto (17/12 notte). Versione artifact 1797448647-682c.
+  collo scoperto (16/12 sera). Versione artifact 1797448647-682c.
 
 - **Pratica TFR col nuovo lavoro** (12/12/2026, solo chat e Gmail, niente
   nel repository): il datore di lavoro chiedeva conferma dell'IBAN del fondo
