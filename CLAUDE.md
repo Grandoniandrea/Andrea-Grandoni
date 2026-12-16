@@ -264,6 +264,14 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   di Retinal e date speciali); inizio fissato al 16/12/2026 (localStorage
   `routine-pelle-v1`, campo `set` se Andrea cambia la data). Sorgente solo
   nello scratchpad: per modifiche rileggere l'artifact con read_artifact.
+  Rifatta la sera del 16/12/2026 come app (stile pastello "vetro" scelto
+  da Andrea da un esempio, font Instrument Serif + Manrope): 4 schede in
+  basso (Oggi, Programma, Prodotti, Guida), "Il tuo percorso" con
+  percentuali di **costanza** (non analisi della pelle, detto ad Andrea),
+  e **simulatore sulla foto del viso di Andrea** (`img/viso.jpg`
+  dell'artifact, mai nel repository): scansione, puntini con nome della
+  zona, tratti, crema sfumata, zone rosse da evitare, per ogni prodotto.
+  Versione artifact 1797447834-43bb.
 
 - **Pratica TFR col nuovo lavoro** (12/12/2026, solo chat e Gmail, niente
   nel repository): il datore di lavoro chiedeva conferma dell'IBAN del fondo
