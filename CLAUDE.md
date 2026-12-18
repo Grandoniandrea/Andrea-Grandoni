@@ -281,7 +281,14 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   (ovale guida, salvate solo sul telefono in IndexedDB, confronto prima/dopo),
   scorte dei prodotti con data di riordino, riepilogo per il dermatologo
   (#riepilogo, note, copia/stampa), rete di linee sul viso durante la
-  scansione. Versione artifact 1797451993-5397. Promemoria creati nel
+  scansione. Il 18/12: fotocamera con guida (ovale, controllo luce,
+  3-2-1; se la pagina non può usare la fotocamera c'è il tasto della
+  fotocamera del telefono), **analisi della foto** fatta sul telefono
+  (macchie scure, rossore, lucido, grana, uniformità in zone fisse
+  dell'ovale, confronto con la prima foto; detto ad Andrea che servono
+  stessa luce e che non è una diagnosi), grafico della costanza
+  Settimana/Mese, consiglio del giorno. Versione artifact 1797635514-dbd4.
+  Promemoria creati nel
   Google Calendar di Andrea (16/12, eventi privati, fino al 9/3/2027):
   mattina lun–ven 4:45 (si alza alle 4:30), weekend 8:00 da spostare lui,
   Retinal 20:30 nelle sere giuste (3 serie per le 3 fasi), foto di
@@ -311,6 +318,11 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   dal 30/12; tutte le sere dal 13/01/2027. Chiedere ad Andrea come reagisce
   la pelle. A marzo confronto foto prima/dopo. Domande per il dermatologo
   già suggerite in chat.
+- Pinterest sbloccato nell'ambiente cloud (18/12, richiesta di Andrea):
+  pin.it, pinterest.com, www/it.pinterest.com, api.pinterest.com,
+  i.pinimg.com, v.pinimg.com, v1.pinimg.com. I link pin.it portano a
+  pinterest.it (non sbloccato): usare www.pinterest.com/pin/<numero>/; i
+  video sono su v1.pinimg.com (mp4), si guardano con ffmpeg.
 - Andrea prova Corpo & Farmaci sul telefono: velocità di caricamento,
   fluidità del 3D, schede. Possibili aggiunte: modello femminile (altro
   dataset), più testi per singoli muscoli/ossa, quiz.
