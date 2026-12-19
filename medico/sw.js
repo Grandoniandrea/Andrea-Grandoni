@@ -1,6 +1,6 @@
 // Copia offline: prima la rete, se manca usa la copia salvata
-const C = "corpofarmaci-v1";
-const FILES = ["./", "./index.html", "./dati.js", "./motore3d.js", "./corpo.glb", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const C = "corpofarmaci-v2";
+const FILES = ["./", "./index.html", "./dati.js", "./diario.js", "./motore3d.js", "./corpo.glb", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).catch(() => {})); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("corpofarmaci-") && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim()));

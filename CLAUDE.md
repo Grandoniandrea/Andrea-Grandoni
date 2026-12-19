@@ -302,7 +302,24 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   una al datore di lavoro (conferma IBAN). Numeri, indirizzi e documenti
   **non vanno nel repository** (sito pubblico).
 
+- **Diario salute** dentro Corpo & Farmaci (19/12/2026, richiesta di Andrea:
+  app "come Clino: Medical Records"). Detto ad Andrea che la grafica identica
+  non si copia: funzioni simili, grafica nostra (colori di Corpo & Farmaci).
+  Nuova scheda "Diario" (barra in basso ora a 5): persone di famiglia con
+  profilo (allergie, malattie, gruppo sanguigno, medico), "Medicine di oggi"
+  con spunte dalle cure da seguire (orari, dal/al; la spunta crea la voce nel
+  diario), 5 pulsanti: Sintomo (intensità 1-10, zona), Medicina, Visita,
+  Referto, Misura (pressione, febbre, peso, glicemia, battito, saturazione,
+  con mini-grafico), foto/PDF allegati (IndexedDB `corpo-farmaci-allegati`),
+  elenco per giorno con filtri e ricerca, riepilogo per il medico (30/90/365
+  giorni, stampa o PDF, copia testo), backup JSON con le foto. Dal corpo 3D:
+  "Segna un sintomo qui nel diario". Codice in `medico/diario.js`, dati in
+  localStorage `corpo-farmaci-diario-v1`. Cache `corpofarmaci-v2`. Testato in
+  Chromium (iPhone simulato), nessun errore. **Non ancora provato da Andrea.**
+
 ## Prossimi passi
+- Andrea prova il Diario salute sul telefono; se manda screenshot di Clino,
+  si può avvicinare la disposizione delle schermate (non la grafica).
 - Pratica TFR: aspettare la risposta del fondo pensione; se dà un IBAN
   diverso o chiede un modulo per il nuovo datore di lavoro, aiutare Andrea.
   Controllo: busta paga di gennaio e prossimo estratto conto (marzo).
