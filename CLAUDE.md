@@ -316,6 +316,16 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   "Segna un sintomo qui nel diario". Codice in `medico/diario.js`, dati in
   localStorage `corpo-farmaci-diario-v1`. Cache `corpofarmaci-v2`. Testato in
   Chromium (iPhone simulato), nessun errore. **Non ancora provato da Andrea.**
+  **Chiedi al diario** (20/12/2026, Andrea ha mandato screenshot dell'assistente
+  AI di Clino): chat in `medico/assistente.js` che risponde in italiano
+  leggendo il diario (ultimo esame, valore di un esame, ultime medicine,
+  quale medico, pressione/misure con media e andamento, quante volte un
+  sintomo, cure di oggi, allergie, gruppo sanguigno, altra persona per nome,
+  periodi "ultimo mese/settimana"). **Non è un'IA**: regole + ricerca, senza
+  internet (detto ad Andrea: un'IA vera manderebbe i dati fuori e
+  richiederebbe una chiave). Domanda a voce dove il browser lo permette.
+  Referti ora con "Medico / laboratorio" e "Valori importanti" (uno per riga),
+  usati dall'assistente e nel riepilogo. Cache `corpofarmaci-v3`.
 
 ## Prossimi passi
 - Andrea prova il Diario salute sul telefono; se manda screenshot di Clino,

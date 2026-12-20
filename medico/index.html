@@ -204,6 +204,29 @@ dialog::backdrop{background:rgba(10,20,18,.45);overflow:hidden;overscroll-behavi
 #d-vista img{flex:1;min-height:0;object-fit:contain;width:100%}
 #d-vista .azioni{justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));margin:0}
 @media (min-width:640px){ dialog.d-finestra{margin:auto;border-radius:22px} }
+.d-chiedi{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;border:0;border-radius:var(--raggio);padding:12px 16px;margin-bottom:14px;text-align:left;color:#fff;
+  background:linear-gradient(135deg,var(--verde),#1a8079)}
+.d-chiedi b,.d-chiedi small{display:block}
+.d-chiedi small{opacity:.85;font-size:14px}
+.d-stella{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:20px}
+dialog.d-chat{height:92dvh}
+.d-chat-box{display:flex;flex-direction:column;height:100%}
+.d-chat-lista{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px;background:var(--sfondo)}
+.d-bolla{max-width:85%;padding:10px 14px;border-radius:18px 18px 18px 6px;background:#fff;border:1px solid var(--bordo);align-self:flex-start}
+.d-bolla small{color:var(--tenue)}
+.d-bolla.mia{align-self:flex-end;background:var(--verde);color:#fff;border-color:var(--verde);border-radius:18px 18px 6px 18px}
+.d-chat-voci{background:#fff;border:1px solid var(--bordo);border-radius:14px;padding:0 12px;max-width:92%}
+.d-chat-voci .d-voce:last-child{border-bottom:0}
+.d-esempi{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:4px}
+.d-esempi .chip{height:auto;min-height:44px;white-space:normal;text-align:left;background:#fff;color:var(--verde);border-color:#b9d8d3;opacity:1}
+.d-finestra form.d-chat-form{flex:none;display:flex;flex-direction:row;max-height:none;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--bordo);background:var(--carta)}
+.d-chat-form input{flex:1;min-width:0;min-height:48px;border:1px solid var(--bordo);border-radius:24px;padding:0 16px;background:#fff}
+.d-invia,.d-mic{flex:none;width:48px;height:48px;border-radius:50%;border:0;font-size:20px}
+.d-invia{background:var(--verde);color:#fff;font-weight:700}
+.d-mic{background:var(--verde-chiaro)}
+.d-mic.ascolto{background:#fde4e2;animation:pulsa 1s infinite}
+@keyframes pulsa{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.d-mic.ascolto{animation:none}}
 #stampa{display:none}
 .r-foglio h1{font-size:20px;margin-bottom:4px}
 .r-foglio h3{font-size:15px;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.04em;color:var(--verde)}
@@ -373,6 +396,17 @@ dialog::backdrop{background:rgba(10,20,18,.45);overflow:hidden;overscroll-behavi
 <dialog id="d-vista" aria-label="Foto allegata">
   <img id="d-vista-img" alt="Foto allegata">
   <div class="azioni"><button class="btn" data-condividi>Condividi</button><button class="btn pieno" onclick="this.closest('dialog').close()">Chiudi</button></div>
+</dialog>
+<dialog id="d-chat" class="d-finestra d-chat" closedby="any" aria-labelledby="d-chat-titolo">
+  <div class="d-chat-box">
+    <div class="maniglia"><h1 id="d-chat-titolo">✦ Chiedi al diario</h1><button type="button" class="chiudi" data-chiudi-chat aria-label="Chiudi">×</button></div>
+    <div class="d-chat-lista" id="d-chat-lista" aria-live="polite"></div>
+    <form id="d-chat-form" class="d-chat-form">
+      <button type="button" id="d-chat-mic" class="d-mic" hidden aria-label="Chiedi a voce">🎤</button>
+      <input id="d-chat-campo" type="text" placeholder="Scrivi una domanda…" enterkeyhint="send" autocomplete="off" aria-label="La tua domanda">
+      <button class="d-invia" aria-label="Invia">↑</button>
+    </form>
+  </div>
 </dialog>
 <div id="stampa"></div>
 
@@ -585,5 +619,6 @@ if (TITOLI[inizio]) vai(inizio);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 <script src="diario.js"></script>
+<script src="assistente.js"></script>
 </body>
 </html>

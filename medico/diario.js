@@ -80,6 +80,7 @@ function disegna() {
   const voci = D.voci.filter((v) => v.pid === p.id);
   root.innerHTML = `
     ${barraPersone(p)}
+    <button class="d-chiedi" data-az="chiedi"><span class="d-stella" aria-hidden="true">✦</span><span><b>Chiedi al diario</b><small>es. Quando ho fatto l'ultimo esame del sangue?</small></span></button>
     ${schedaOggi(p)}
     <div class="d-rapidi">${Object.entries(TIPI).map(([t, x]) => `
       <button class="d-rapido" data-nuovo="${t}" style="--c:${x.colore}">${svg(x.icona)}<span>${x.nome}</span></button>`).join('')}
@@ -190,14 +191,14 @@ function riassunto(v) {
   if (v.tipo === 'medicina') return v.dose || '';
   if (v.tipo === 'visita') return [v.medico, v.esito].filter(Boolean).join(' · ');
   if (v.tipo === 'misura') return valoreMisura(v);
-  return '';
+  return v.medico || '';
 }
 function titoloVoce(v) { return v.tipo === 'misura' ? MISURE[v.misura]?.nome || 'Misura' : v.titolo; }
 
 function lista(voci) {
   const q = cerca.toLowerCase();
   const l = voci.filter((v) => (filtro === 'tutto' || v.tipo === filtro)
-    && (!q || [titoloVoce(v), v.note, riassunto(v)].join(' ').toLowerCase().includes(q)))
+    && (!q || [titoloVoce(v), v.note, v.valori, riassunto(v)].join(' ').toLowerCase().includes(q)))
     .sort((a, b) => b.data.localeCompare(a.data));
   if (!l.length) return `<div class="vuoto">${voci.length ? 'Niente da mostrare con questo filtro.' : 'Il diario è vuoto: usa i pulsanti colorati qui sopra.'}</div>`;
   let giorno = '', html = '';
@@ -292,7 +293,10 @@ function formVoce(tipo, v, pref = {}) {
     ${testo('medico', 'Medico / dove', x.medico, 'placeholder="es. Dott. Rossi, ospedale…"')}
     ${testo('esito', 'Cosa ha detto in breve', x.esito, 'placeholder="es. tutto ok, rivedere fra 6 mesi"')}`;
   if (tipo === 'referto') campi = `
-    ${testo('titolo', 'Che documento è', x.titolo, 'required placeholder="es. Esami del sangue, Radiografia"' + (v ? '' : ' autofocus'))}`;
+    ${testo('titolo', 'Che documento è', x.titolo, 'required placeholder="es. Esami del sangue, Radiografia"' + (v ? '' : ' autofocus'))}
+    ${testo('medico', 'Medico / laboratorio (facoltativo)', x.medico)}
+    ${area('valori', 'Valori importanti (facoltativo, uno per riga)', x.valori, 'es.\nGlobuli rossi 4,85 milioni/µL\nColesterolo 190 mg/dL')}
+    <p style="font-size:13px;color:var(--tenue);margin:4px 0 0">Scritti qui, “Chiedi al diario” sa rispondere a domande come “quanto era il colesterolo?”.</p>`;
   if (tipo === 'misura') {
     const m = x.misura || 'pressione';
     campi = `
@@ -316,7 +320,7 @@ function formVoce(tipo, v, pref = {}) {
     const n = v || { id: uid(), pid: persona().id, tipo };
     n.data = f.get('data') || oraISO();
     n.note = (f.get('note') || '').trim();
-    for (const k of ['titolo', 'zona', 'dose', 'medico', 'esito']) if (f.has(k)) n[k] = f.get(k).trim();
+    for (const k of ['titolo', 'zona', 'dose', 'medico', 'esito', 'valori']) if (f.has(k)) n[k] = f.get(k).trim();
     if (tipo === 'sintomo') n.intensita = +f.get('intensita');
     if (tipo === 'misura') { n.misura = f.get('misura'); n.valore = f.get('valore'); n.valore2 = n.misura === 'pressione' ? f.get('valore2') : ''; }
     for (const id of (n.allegati || []).filter((a) => !allegatiTemp.includes(a))) await fileTogli(id).catch(() => {});
@@ -390,7 +394,7 @@ function riepilogo(giorni = 90) {
   const sez = (tipo) => {
     const l = voci.filter((v) => v.tipo === tipo); if (!l.length) return '';
     return `<h3>${TIPI[tipo].plur}</h3><table><tbody>${l.map((v) => `<tr><td class="r-data">${new Date(v.data).toLocaleDateString('it-IT')}</td>
-      <td><b>${esc(titoloVoce(v))}</b>${riassunto(v) ? ' — ' + esc(riassunto(v)) : ''}${v.note ? `<br><span class="r-nota">${esc(v.note)}</span>` : ''}${v.allegati?.length ? ` <span class="r-nota">(${v.allegati.length} allegat${v.allegati.length === 1 ? 'o' : 'i'})</span>` : ''}</td></tr>`).join('')}</tbody></table>`;
+      <td><b>${esc(titoloVoce(v))}</b>${riassunto(v) ? ' — ' + esc(riassunto(v)) : ''}${v.valori ? `<br>${esc(v.valori).replace(/\n/g, '<br>')}` : ''}${v.note ? `<br><span class="r-nota">${esc(v.note)}</span>` : ''}${v.allegati?.length ? ` <span class="r-nota">(${v.allegati.length} allegat${v.allegati.length === 1 ? 'o' : 'i'})</span>` : ''}</td></tr>`).join('')}</tbody></table>`;
   };
   const html = `<div class="r-foglio">
     <h1>Riepilogo salute — ${esc(p.nome)}</h1>
@@ -492,6 +496,7 @@ function gestisci(e) {
   else if (d.az === 'terapia') formTerapia();
   else if (d.az === 'terapie') elencoTerapie();
   else if (d.az === 'riepilogo') riepilogo();
+  else if (d.az === 'chiedi') window.apriChiedi?.();
   else if (d.az === 'stampa') window.print();
   else if (d.az === 'copia') navigator.clipboard.writeText($('#stampa').innerText).then(() => { b.textContent = 'Copiato ✓'; }).catch(() => {});
   else if (d.az === 'esporta') esporta();
@@ -527,5 +532,8 @@ window.diarioSintomo = (zona) => {
   formVoce('sintomo', null, { zona });
 };
 window.disegnaDiario = disegna;
+// Per l'assistente "Chiedi al diario" (assistente.js)
+window.Diario = { dati: () => D, persona, TIPI, MISURE, titoloVoce, riassunto, valoreMisura, terapieOggi, oggiISO,
+  apriVoce: (id) => { const v = D.voci.find((x) => x.id === id); if (v) formVoce(v.tipo, v); } };
 if (location.hash === '#diario') disegna();
 })();
