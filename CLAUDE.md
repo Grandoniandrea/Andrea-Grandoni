@@ -301,7 +301,11 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   base64 perché i file .task/.bin non sono serviti): trova occhi, naso,
   bocca e mette zone e puntini al posto giusto; se non trova il viso usa
   l'ovale fisso. Spiegato ad Andrea che l'AI trova il viso, non giudica la
-  pelle. Versione artifact 1797812240-049d.
+  pelle. Poi **"Dove intervenire"** nel riquadro scuro: 4 zone (fronte,
+  guance, naso, lati degli occhi) in ordine di priorità, per ognuna il segno
+  più marcato rispetto al resto del suo viso (non un voto assoluto), numeri
+  sulla foto e, toccando, i suoi prodotti da usare lì. Versione artifact
+  1797812657-801b.
   Promemoria creati nel
   Google Calendar di Andrea (16/12, eventi privati, fino al 9/3/2027):
   mattina lun–ven 4:45 (si alza alle 4:30), weekend 8:00 da spostare lui,
