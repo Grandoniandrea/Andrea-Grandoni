@@ -287,7 +287,14 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   (macchie scure, rossore, lucido, grana, uniformità in zone fisse
   dell'ovale, confronto con la prima foto; detto ad Andrea che servono
   stessa luce e che non è una diagnosi), grafico della costanza
-  Settimana/Mese, consiglio del giorno. Versione artifact 1797635514-dbd4.
+  Settimana/Mese, consiglio del giorno. Il 21/12 (idee dal progetto
+  Behance "Dermora", solo grafica: niente "età della pelle", idratazione o
+  voti inventati, spiegato ad Andrea): riquadro scuro "La tua pelle in foto"
+  nel Report con puntini sul viso (rossi = più rosso, arancio = macchie,
+  verdi = niente), lancetta "rispetto alla prima foto" (media delle 5
+  misure), riquadri Macchie (linea nel tempo) e Rossore (nuvola di
+  puntini), scansione animata con mirino; **tema scuro** col tasto luna in
+  alto (localStorage `routine-pelle-tema`). Versione artifact 1797811316-d0dd.
   Promemoria creati nel
   Google Calendar di Andrea (16/12, eventi privati, fino al 9/3/2027):
   mattina lun–ven 4:45 (si alza alle 4:30), weekend 8:00 da spostare lui,
@@ -350,6 +357,8 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   i.pinimg.com, v.pinimg.com, v1.pinimg.com. I link pin.it portano a
   pinterest.it (non sbloccato): usare www.pinterest.com/pin/<numero>/; i
   video sono su v1.pinimg.com (mp4), si guardano con ffmpeg.
+- Behance sbloccato (21/12): www.behance.net e mir-s3-cdn-cf.behance.net,
+  ma il sito blocca i programmi automatici: farsi mandare gli screenshot.
 - Andrea prova Corpo & Farmaci sul telefono: velocità di caricamento,
   fluidità del 3D, schede. Possibili aggiunte: modello femminile (altro
   dataset), più testi per singoli muscoli/ossa, quiz.
