@@ -294,7 +294,8 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   verdi = niente), lancetta "rispetto alla prima foto" (media delle 5
   misure), riquadri Macchie (linea nel tempo) e Rossore (nuvola di
   puntini), scansione animata con mirino; **tema scuro** col tasto luna in
-  alto (localStorage `routine-pelle-tema`). Versione artifact 1797811316-d0dd.
+  alto (localStorage `routine-pelle-tema`). Il riquadro sta in cima al Report subito sotto la foto, anche senza foto
+  (allora mostra "Fai la prima foto"). Versione artifact 1797811598-af2f.
   Promemoria creati nel
   Google Calendar di Andrea (16/12, eventi privati, fino al 9/3/2027):
   mattina lun–ven 4:45 (si alza alle 4:30), weekend 8:00 da spostare lui,
