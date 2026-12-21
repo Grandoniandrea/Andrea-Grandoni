@@ -295,7 +295,13 @@ Pubblicato con GitHub Pages: https://grandoniandrea.github.io/Andrea-Grandoni/
   misure), riquadri Macchie (linea nel tempo) e Rossore (nuvola di
   puntini), scansione animata con mirino; **tema scuro** col tasto luna in
   alto (localStorage `routine-pelle-tema`). Il riquadro sta in cima al Report subito sotto la foto, anche senza foto
-  (allora mostra "Fai la prima foto"). Versione artifact 1797811598-af2f.
+  (allora mostra "Fai la prima foto"). **Riconoscimento del viso con AI**
+  sul telefono (MediaPipe Face Landmarker, @mediapipe/tasks-vision 0.10.21,
+  file in `mp/` dell'artifact; il modello sta in `mp/face_model.mjs` in
+  base64 perché i file .task/.bin non sono serviti): trova occhi, naso,
+  bocca e mette zone e puntini al posto giusto; se non trova il viso usa
+  l'ovale fisso. Spiegato ad Andrea che l'AI trova il viso, non giudica la
+  pelle. Versione artifact 1797812240-049d.
   Promemoria creati nel
   Google Calendar di Andrea (16/12, eventi privati, fino al 9/3/2027):
   mattina lun–ven 4:45 (si alza alle 4:30), weekend 8:00 da spostare lui,
